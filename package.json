@@ -1,0 +1,8 @@
+{
+  "name": "wrapped-spotify",
+  "version": "1.0.0",
+  "description": "Spotify Wrapped 2027",
+  "scripts": {
+    "start": "echo 'No build required for static site'"
+  }
+}
