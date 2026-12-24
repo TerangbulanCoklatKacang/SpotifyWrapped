@@ -1,0 +1,3997 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Spotify Wrapped 2027 — Live Music Tracker & Panggung Lirik</title>
+
+  <!-- Helper Konfigurasi Tailwind Aman (Anti ReferenceError jika CDN lambat/dibatasi) -->
+  <script>
+    function applyTailwindConfig() {
+      try {
+        if (typeof window !== 'undefined' && typeof window.tailwind !== 'undefined' && window.tailwind) {
+          window.tailwind.config = {
+            theme: {
+              extend: {
+                screens: {
+                  xs: '380px',
+                  '3xl': '1920px',
+                  '4xl': '2560px',
+                },
+                colors: {
+                  limeNeon: '#C5FF00',
+                  violetGlow: '#8B5CF6',
+                  stageDeep: '#120826',
+                  inkBlack: '#0A0A0D',
+                },
+                fontFamily: {
+                  sans: ['Glonimove', 'Inter', 'system-ui', 'sans-serif'],
+                  display: ['Glonimove', 'Space Grotesk', 'Inter', 'sans-serif'],
+                },
+              },
+            },
+          };
+        }
+      } catch (err) {
+        // Abaikan jika objek tailwind belum siap
+      }
+    }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com" onload="applyTailwindConfig()"></script>
+
+  <!-- Google Fonts Fallback (Inter & Space Grotesk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Jalankan konfigurasi Tailwind secara aman jika skrip CDN sudah termuat sinkron -->
+  <script>
+    applyTailwindConfig();
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. KELUARGA FONT GLONIMOVE LENGKAP (100 - 900)
+       Mendukung format .woff2, _2.woff2, .woff, _2.woff, .otf, .ttf dari ./fonts/ atau ./
+       ========================================================================= */
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove Thin'), local('Glonimove-Thin'),
+           url('./fonts/Glonimove-Thin.woff2') format('woff2'),
+           url('./Glonimove-Thin.woff2') format('woff2'),
+           url('./fonts/Glonimove-Thin.woff') format('woff'),
+           url('./Glonimove-Thin.woff') format('woff'),
+           url('./fonts/Glonimove-Thin.otf') format('opentype'),
+           url('./Glonimove-Thin.otf') format('opentype'),
+           url('./fonts/Glonimove-Thin.ttf') format('truetype'),
+           url('./Glonimove-Thin.ttf') format('truetype');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove ExtraLight'), local('Glonimove-ExtraLight'),
+           url('./fonts/Glonimove-ExtraLight.woff2') format('woff2'),
+           url('./Glonimove-ExtraLight.woff2') format('woff2'),
+           url('./fonts/Glonimove-ExtraLight.woff') format('woff'),
+           url('./Glonimove-ExtraLight.woff') format('woff'),
+           url('./fonts/Glonimove-ExtraLight.otf') format('opentype'),
+           url('./Glonimove-ExtraLight.otf') format('opentype'),
+           url('./fonts/Glonimove-ExtraLight.ttf') format('truetype'),
+           url('./Glonimove-ExtraLight.ttf') format('truetype');
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove Light'), local('Glonimove-Light'),
+           url('./fonts/Glonimove-Light.woff2') format('woff2'),
+           url('./Glonimove-Light.woff2') format('woff2'),
+           url('./fonts/Glonimove-Light.woff') format('woff'),
+           url('./Glonimove-Light.woff') format('woff'),
+           url('./fonts/Glonimove-Light.otf') format('opentype'),
+           url('./Glonimove-Light.otf') format('opentype'),
+           url('./fonts/Glonimove-Light.ttf') format('truetype'),
+           url('./Glonimove-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove Regular'), local('Glonimove-Regular'), local('Glonimove'),
+           url('./fonts/Glonimove-Regular.woff2') format('woff2'),
+           url('./Glonimove-Regular.woff2') format('woff2'),
+           url('./fonts/Glonimove-Regular.woff') format('woff'),
+           url('./Glonimove-Regular.woff') format('woff'),
+           url('./fonts/Glonimove-Regular.otf') format('opentype'),
+           url('./Glonimove-Regular.otf') format('opentype'),
+           url('./fonts/Glonimove-Regular.ttf') format('truetype'),
+           url('./Glonimove-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove Medium'), local('Glonimove-Medium'),
+           url('./fonts/Glonimove-Medium.woff2') format('woff2'),
+           url('./Glonimove-Medium.woff2') format('woff2'),
+           url('./fonts/Glonimove-Medium.woff') format('woff'),
+           url('./Glonimove-Medium.woff') format('woff'),
+           url('./fonts/Glonimove-Medium.otf') format('opentype'),
+           url('./Glonimove-Medium.otf') format('opentype'),
+           url('./fonts/Glonimove-Medium.ttf') format('truetype'),
+           url('./Glonimove-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove SemiBold'), local('Glonimove-SemiBold'),
+           url('./fonts/Glonimove-SemiBold.woff2') format('woff2'),
+           url('./Glonimove-SemiBold.woff2') format('woff2'),
+           url('./fonts/Glonimove-SemiBold.woff') format('woff'),
+           url('./Glonimove-SemiBold.woff') format('woff'),
+           url('./fonts/Glonimove-SemiBold.otf') format('opentype'),
+           url('./Glonimove-SemiBold.otf') format('opentype'),
+           url('./fonts/Glonimove-SemiBold.ttf') format('truetype'),
+           url('./Glonimove-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove Bold'), local('Glonimove-Bold'),
+           url('./fonts/Glonimove-Bold.woff2') format('woff2'),
+           url('./Glonimove-Bold.woff2') format('woff2'),
+           url('./fonts/Glonimove-Bold_2.woff2') format('woff2'),
+           url('./Glonimove-Bold_2.woff2') format('woff2'),
+           url('./fonts/Glonimove-Bold.woff') format('woff'),
+           url('./Glonimove-Bold.woff') format('woff'),
+           url('./fonts/Glonimove-Bold_2.woff') format('woff'),
+           url('./Glonimove-Bold_2.woff') format('woff'),
+           url('./fonts/Glonimove-Bold.otf') format('opentype'),
+           url('./Glonimove-Bold.otf') format('opentype'),
+           url('./fonts/Glonimove-Bold.ttf') format('truetype'),
+           url('./Glonimove-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove ExtraBold'), local('Glonimove-ExtraBold'),
+           url('./fonts/Glonimove-ExtraBold.woff2') format('woff2'),
+           url('./Glonimove-ExtraBold.woff2') format('woff2'),
+           url('./fonts/Glonimove-ExtraBold.woff') format('woff'),
+           url('./fonts/Glonimove-ExtraBold.woff') format('woff'),
+           url('./fonts/Glonimove-ExtraBold.otf') format('opentype'),
+           url('./Glonimove-ExtraBold.otf') format('opentype'),
+           url('./fonts/Glonimove-ExtraBold.ttf') format('truetype'),
+           url('./Glonimove-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Glonimove';
+      src: local('Glonimove Black'), local('Glonimove-Black'),
+           url('./fonts/Glonimove-Black.woff2') format('woff2'),
+           url('./Glonimove-Black.woff2') format('woff2'),
+           url('./fonts/Glonimove-Black_2.woff2') format('woff2'),
+           url('./Glonimove-Black_2.woff2') format('woff2'),
+           url('./fonts/Glonimove-Black.woff') format('woff'),
+           url('./Glonimove-Black.woff') format('woff'),
+           url('./fonts/Glonimove-Black_2.woff') format('woff'),
+           url('./Glonimove-Black_2.woff') format('woff'),
+           url('./fonts/Glonimove-Black.otf') format('opentype'),
+           url('./Glonimove-Black.otf') format('opentype'),
+           url('./fonts/Glonimove-Black.ttf') format('truetype'),
+           url('./Glonimove-Black.ttf') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* =========================================================================
+       2. GLOBAL AESTHETICS, EDITORIAL GRID & RESPONSIVE TOKENS
+       ========================================================================= */
+    :root {
+      --grid-color: rgba(15, 15, 22, 0.055);
+      --lime: #C5FF00;
+      --violet: #8B5CF6;
+      --stage: #120826;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Glonimove', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAFAFB;
+      color: #0A0A0D;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .editorial-grid-bg {
+      background-color: #FAFAFB;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .font-display {
+      font-family: 'Glonimove', 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    /* Smart TV & Keyboard Accessible Focus Ring */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    /* Folder-Notch Card (Top-Right Cutout Silhouette) */
+    .folder-notch-wrapper {
+      filter: drop-shadow(0 14px 28px rgba(10, 10, 18, 0.14));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+    .folder-notch-wrapper:hover {
+      transform: translateY(-6px);
+      filter: drop-shadow(0 22px 36px rgba(10, 10, 18, 0.22));
+    }
+    .folder-notch-card {
+      border-radius: 22px;
+      clip-path: polygon(
+        0 0,
+        74% 0,
+        82% 8.5%,
+        100% 8.5%,
+        100% 100%,
+        0 100%
+      );
+      background-color: #120826;
+    }
+
+    /* Auto-fit Card Title: 1 baris utuh jika pendek/sedang, maks 2 baris rapi jika sangat panjang */
+    .card-auto-title {
+      line-height: 1.04;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    /* Panggung Lirik Styles & Fullscreen Desktop Mode */
+    .lyric-line {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, opacity 0.25s ease, text-shadow 0.25s ease;
+    }
+    .lyric-line.active-neon {
+      color: #C5FF00;
+      opacity: 1;
+      transform: scale(1.035);
+      text-shadow: 0 0 28px rgba(197, 255, 0, 0.32);
+    }
+    .lyric-line.active-classic {
+      color: #FFFFFF;
+      opacity: 1;
+      transform: scale(1.03);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+    .lyric-line.active-minimal {
+      color: #DDD6FE;
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    /* Fullscreen Desktop / Cinema Mode untuk Panggung Lirik */
+    #lyricsPage.is-fullscreen-stage,
+    #lyricsPage:fullscreen,
+    #lyricsPage:-webkit-full-screen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background: #080412 !important;
+      overflow: hidden !important;
+    }
+    #lyricsPage.is-fullscreen-stage #lyricsSidebarWrapper,
+    #lyricsPage:fullscreen #lyricsSidebarWrapper,
+    #lyricsPage:-webkit-full-screen #lyricsSidebarWrapper,
+    #lyricsPage.is-fullscreen-stage #lyricsTopBackRow,
+    #lyricsPage:fullscreen #lyricsTopBackRow,
+    #lyricsPage:-webkit-full-screen #lyricsTopBackRow {
+      display: none !important;
+    }
+    #lyricsPage.is-fullscreen-stage #lyricsStageShell,
+    #lyricsPage:fullscreen #lyricsStageShell,
+    #lyricsPage:-webkit-full-screen #lyricsStageShell {
+      height: 100dvh !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    #lyricsPage.is-fullscreen-stage #lyricsLayoutGrid,
+    #lyricsPage:fullscreen #lyricsLayoutGrid,
+    #lyricsPage:-webkit-full-screen #lyricsLayoutGrid {
+      grid-template-columns: 1fr !important;
+      height: 100dvh !important;
+    }
+
+    /* Animasi denyut Live */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .live-pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: currentColor;
+      animation: pulseRing 1.8s infinite;
+    }
+
+    /* Safe container untuk Smart TV 2K/4K */
+    .tv-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (min-width: 1920px) {
+      .tv-container { max-width: 1780px; }
+    }
+    @media (min-width: 2560px) {
+      .tv-container { max-width: 2320px; }
+    }
+  </style>
+</head>
+<body class="editorial-grid-bg min-h-[100dvh] flex flex-col text-inkBlack selection:bg-limeNeon selection:text-black">
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Pengganti alert/confirm)
+       ===================================================================== -->
+  <div id="toastStack" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[10000] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- =====================================================================
+       NAVBAR RESPONSIF (HP KECIL -> DESKTOP -> SMART TV)
+       ===================================================================== -->
+  <header id="mainNavbar" class="sticky top-0 z-50 backdrop-blur-md bg-white/85 border-b border-black/10">
+    <div class="tv-container px-3 sm:px-6 lg:px-8 3xl:px-12 h-16 sm:h-[72px] 3xl:h-24 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button type="button" onclick="switchPage('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 3xl:w-12 3xl:h-12 rounded-xl bg-black text-limeNeon flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.36-1.44-5.33-1.77-8.83-.97-.34.08-.68-.13-.76-.47-.08-.34.13-.68.47-.76 3.83-.87 7.12-.5 9.77 1.12.3.18.39.57.21.87zm1.22-2.72c-.23.37-.71.49-1.08.26-2.7-1.66-6.82-2.14-10.01-1.17-.42.13-.86-.11-.99-.53-.13-.42.11-.86.53-.99 3.65-1.11 8.19-.57 11.29 1.34.37.23.49.72.26 1.09zm.11-2.83C14.68 8.95 9.33 8.77 6.24 9.71c-.5.15-1.02-.13-1.17-.63-.15-.5.13-1.02.63-1.17 3.55-1.08 9.46-.87 13.19 1.34.45.27.6.85.33 1.3-.27.44-.85.59-1.3.32z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-display text-base sm:text-xl 3xl:text-2xl tracking-tight leading-none truncate">
+            WRAPPED <span class="text-violetGlow">2027</span>
+          </div>
+          <div id="navSubStatus" class="text-[10px] sm:text-[11px] 3xl:text-xs font-semibold text-neutral-500 truncate mt-0.5">
+            Spotify Live Tracker
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop & TV Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5 3xl:gap-3 bg-neutral-100/90 p-1.5 rounded-2xl border border-black/5">
+        <button id="navBtnHome" type="button" onclick="switchPage('home')" class="px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl text-xs 3xl:text-base font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all">
+          Beranda
+        </button>
+        <button id="navBtnLyrics" type="button" onclick="switchPage('lyrics')" class="px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl text-xs 3xl:text-base font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-white transition-all flex items-center gap-1.5">
+          <span>Panggung Lirik</span>
+        </button>
+        <button type="button" onclick="scrollToSyncPanel()" class="px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl text-xs 3xl:text-base font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-white transition-all">
+          Sinkron Cloud
+        </button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="headerConnectionPill" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 3xl:px-4 3xl:py-2 rounded-full bg-neutral-900 text-white text-[11px] 3xl:text-sm font-bold border border-black/15">
+          <span id="headerDot" class="relative w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="headerStatusLabel">Mode Demo</span>
+        </div>
+
+        <button type="button" onclick="openConnectModal('live')" class="px-3 sm:px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl bg-limeNeon hover:brightness-95 active:scale-95 text-black text-[11px] sm:text-xs 3xl:text-base font-extrabold uppercase tracking-wider border border-black/15 shadow-sm transition-all">
+          Hubungkan
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" onclick="toggleMobileDrawer()" aria-label="Buka menu navigasi" class="md:hidden w-10 h-10 rounded-xl bg-neutral-100 border border-black/10 flex items-center justify-center text-black hover:bg-neutral-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-black/10 bg-white px-4 py-3 space-y-2 shadow-lg">
+      <button type="button" onclick="switchPage('home'); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider bg-neutral-100 hover:bg-limeNeon transition-colors">
+        Beranda & Top 8 Wrapped
+      </button>
+      <button type="button" onclick="switchPage('lyrics'); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider bg-neutral-100 hover:bg-limeNeon transition-colors">
+        Panggung Lirik Karaoke
+      </button>
+      <button type="button" onclick="scrollToSyncPanel(); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider bg-neutral-100 hover:bg-limeNeon transition-colors">
+        Sinkron Perangkat & Cloud
+      </button>
+      <button type="button" onclick="openConnectModal('live'); toggleMobileDrawer(false);" class="w-full text-left px-4 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider bg-black text-limeNeon">
+        Hubungkan Akun / Desktop
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HALAMAN 1: BERANDA (COUNTDOWN, BANNER LIVE, TOP 8, RIWAYAT, SINKRON)
+       ===================================================================== -->
+  <main id="homePage" class="flex-1 tv-container px-3 sm:px-6 lg:px-8 3xl:px-12 py-5 sm:py-8 3xl:py-12 space-y-7 sm:space-y-10 3xl:space-y-14">
+
+    <!-- HERO SECTION (Mendukung Touch Swipe di Mobile) -->
+    <section id="heroSwipeZone" class="rounded-3xl bg-white/95 border border-black/10 shadow-[0_18px_50px_rgba(10,10,18,0.06)] p-4 sm:p-7 lg:p-9 3xl:p-12 overflow-hidden relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Left Headline & Countdown -->
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-black text-limeNeon text-[10px] sm:text-[11px] 3xl:text-xs font-extrabold uppercase tracking-widest">
+              ROAD TO WRAPPED 2027
+            </span>
+          </div>
+
+          <h1 class="font-display text-3xl xs:text-4xl sm:text-5xl lg:text-6xl 3xl:text-7xl 4xl:text-8xl leading-[0.95] uppercase text-inkBlack">
+            REKAP MUSIK <span class="text-violetGlow">SPOTIFY</span> 2027
+          </h1>
+
+          <p class="text-xs sm:text-sm 3xl:text-lg text-neutral-600 max-w-2xl leading-relaxed">
+            Pantau lagu yang sedang diputar secara real-time, akumulasikan total putaran menuju akhir tahun 2027, dan nikmati lirik karaoke tersinkron otomatis dengan foto artis & sampul album resmi Spotify.
+          </p>
+
+          <!-- Countdown Boxes -->
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-xl pt-1">
+            <div class="rounded-2xl bg-black text-white p-2.5 sm:p-4 text-center border border-black/80 shadow-md">
+              <div id="cdDays" class="font-display text-xl xs:text-2xl sm:text-3xl 3xl:text-5xl text-limeNeon leading-none">000</div>
+              <div class="text-[9px] sm:text-[11px] 3xl:text-xs uppercase tracking-widest text-neutral-400 font-bold mt-1.5">Hari</div>
+            </div>
+            <div class="rounded-2xl bg-black text-white p-2.5 sm:p-4 text-center border border-black/80 shadow-md">
+              <div id="cdHours" class="font-display text-xl xs:text-2xl sm:text-3xl 3xl:text-5xl text-white leading-none">00</div>
+              <div class="text-[9px] sm:text-[11px] 3xl:text-xs uppercase tracking-widest text-neutral-400 font-bold mt-1.5">Jam</div>
+            </div>
+            <div class="rounded-2xl bg-black text-white p-2.5 sm:p-4 text-center border border-black/80 shadow-md">
+              <div id="cdMins" class="font-display text-xl xs:text-2xl sm:text-3xl 3xl:text-5xl text-white leading-none">00</div>
+              <div class="text-[9px] sm:text-[11px] 3xl:text-xs uppercase tracking-widest text-neutral-400 font-bold mt-1.5">Menit</div>
+            </div>
+            <div class="rounded-2xl bg-black text-white p-2.5 sm:p-4 text-center border border-black/80 shadow-md">
+              <div id="cdSecs" class="font-display text-xl xs:text-2xl sm:text-3xl 3xl:text-5xl text-violetGlow leading-none">00</div>
+              <div class="text-[9px] sm:text-[11px] 3xl:text-xs uppercase tracking-widest text-neutral-400 font-bold mt-1.5">Detik</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stats & Last/Live Song Banner -->
+        <div class="lg:col-span-5 space-y-3.5 sm:space-y-4">
+          <!-- KPI 4 Kotak -->
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <div class="rounded-2xl bg-neutral-100/90 border border-black/10 p-3.5 sm:p-4 3xl:p-6">
+              <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-500">Total Putaran</div>
+              <div id="statTotalPlays" class="font-display text-2xl sm:text-3xl 3xl:text-5xl text-inkBlack mt-1">1,428</div>
+            </div>
+            <div class="rounded-2xl bg-neutral-100/90 border border-black/10 p-3.5 sm:p-4 3xl:p-6">
+              <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-500">Menit Dengar</div>
+              <div id="statTotalMinutes" class="font-display text-2xl sm:text-3xl 3xl:text-5xl text-violetGlow mt-1">5,190</div>
+            </div>
+            <div class="rounded-2xl bg-neutral-100/90 border border-black/10 p-3.5 sm:p-4 3xl:p-6">
+              <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-500">Artis Unik</div>
+              <div id="statUniqueArtists" class="font-display text-2xl sm:text-3xl 3xl:text-5xl text-inkBlack mt-1">42</div>
+            </div>
+            <div class="rounded-2xl bg-limeNeon/35 border border-black/15 p-3.5 sm:p-4 3xl:p-6">
+              <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-700">Lagu Unik</div>
+              <div id="statUniqueTracks" class="font-display text-2xl sm:text-3xl 3xl:text-5xl text-inkBlack mt-1">126</div>
+            </div>
+          </div>
+
+          <!-- Last Recorded / Now Playing Song Card -->
+          <div class="rounded-2xl bg-black text-white px-3.5 sm:px-4 3xl:px-6 py-3 sm:py-3.5 3xl:py-5 border border-black/80 shadow-lg flex flex-wrap xs:flex-nowrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+              <img
+                id="bannerLastSongCover"
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23120826'/%3E%3Ccircle cx='40' cy='40' r='16' fill='none' stroke='%23C5FF00' stroke-width='3'/%3E%3C/svg%3E"
+                alt="Sampul album Spotify"
+                data-fallback-label="W27"
+                data-is-artist="0"
+                referrerpolicy="no-referrer"
+                onerror="handleBrokenSpotifyImg(this)"
+                class="w-10 h-10 sm:w-11 sm:h-11 3xl:w-14 3xl:h-14 rounded-xl object-cover border border-white/15 shrink-0 bg-stageDeep"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span id="bannerLiveDot" class="relative w-2 h-2 rounded-full bg-limeNeon live-pulse shrink-0"></span>
+                  <span id="bannerLiveLabel" class="text-[9px] sm:text-[10px] 3xl:text-xs font-extrabold uppercase tracking-widest text-limeNeon truncate">
+                    TERAKHIR DIPUTAR
+                  </span>
+                </div>
+                <div id="bannerLastSongTitle" class="font-display text-sm sm:text-base 3xl:text-xl leading-tight truncate mt-0.5">
+                  Die With A Smile
+                </div>
+                <div id="bannerLastSongArtist" class="text-[11px] sm:text-xs 3xl:text-sm text-neutral-400 truncate">
+                  Lady Gaga, Bruno Mars
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="openTrackInLyrics(0)" class="w-full xs:w-auto px-3.5 py-2 3xl:px-5 3xl:py-2.5 rounded-xl bg-limeNeon hover:brightness-95 text-black text-[11px] 3xl:text-sm font-extrabold uppercase tracking-wider shrink-0 transition-all">
+              Buka Lirik
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TOP 8 ARTIS / TOP LAGU 2027 / BARU SAJA DIPUTAR
+         ===================================================================== -->
+    <section class="space-y-4 sm:space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/10 pb-4">
+        <div>
+          <span class="text-[10px] sm:text-xs 3xl:text-sm font-extrabold uppercase tracking-widest text-violetGlow">
+            SPOTIFY OFFICIAL ARTWORK ENGINE
+          </span>
+          <h2 id="gridSectionTitle" class="font-display text-2xl sm:text-4xl 3xl:text-5xl uppercase tracking-tight mt-0.5">
+            TOP 8 ARTIS 2027
+          </h2>
+        </div>
+
+        <!-- Tabs & Period Filter -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex flex-wrap bg-white border border-black/10 rounded-2xl p-1 shadow-sm gap-1">
+            <button id="tabBtnArtists" type="button" onclick="switchGridTab('artists')" class="px-3 sm:px-4 py-2 3xl:px-5 3xl:py-2.5 rounded-xl text-[11px] sm:text-xs 3xl:text-sm font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all">
+              Top 8 Artis
+            </button>
+            <button id="tabBtnTracks" type="button" onclick="switchGridTab('tracks')" class="px-3 sm:px-4 py-2 3xl:px-5 3xl:py-2.5 rounded-xl text-[11px] sm:text-xs 3xl:text-sm font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-neutral-100 transition-all">
+              Top Lagu 2027
+            </button>
+            <button id="tabBtnRecent" type="button" onclick="switchGridTab('recent')" class="px-3 sm:px-4 py-2 3xl:px-5 3xl:py-2.5 rounded-xl text-[11px] sm:text-xs 3xl:text-sm font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-neutral-100 transition-all">
+              Baru Saja Diputar
+            </button>
+          </div>
+
+          <!-- Custom Dropdown Filter Periode -->
+          <div id="periodDropdownWrapper" class="relative">
+            <button
+              id="periodDropdownBtn"
+              type="button"
+              onclick="togglePeriodDropdown(event)"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Filter periode waktu"
+              class="inline-flex items-center justify-between gap-2.5 px-4 py-2.5 3xl:px-5 3xl:py-3 rounded-2xl bg-white hover:bg-neutral-50 border border-black/10 text-[11px] sm:text-xs 3xl:text-sm font-extrabold uppercase tracking-wider text-inkBlack shadow-sm transition-all cursor-pointer min-w-[188px] sm:min-w-[210px]"
+            >
+              <span class="flex items-center gap-2 truncate">
+                <span class="w-2 h-2 rounded-full bg-violetGlow shrink-0"></span>
+                <span id="periodDropdownLabel" class="truncate">Semua Waktu (2027)</span>
+              </span>
+              <svg id="periodDropdownChevron" class="w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div
+              id="periodDropdownMenu"
+              role="listbox"
+              aria-label="Pilih periode waktu"
+              class="hidden absolute left-0 sm:left-auto sm:right-0 mt-2 w-64 3xl:w-72 rounded-2xl bg-[#0D0D12] text-white border border-white/15 shadow-[0_20px_45px_rgba(10,10,18,0.34)] p-1.5 z-40"
+            >
+              <button
+                type="button"
+                role="option"
+                data-period-option="all"
+                aria-selected="true"
+                onclick="selectPeriodOption('all')"
+                class="w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-left text-xs 3xl:text-sm font-extrabold uppercase tracking-wider bg-limeNeon text-black transition-all"
+              >
+                <div class="min-w-0">
+                  <div class="truncate">Semua Waktu (2027)</div>
+                  <div class="period-sub text-[10px] font-semibold normal-case tracking-normal text-black/70">Total akumulasi penuh</div>
+                </div>
+                <svg class="period-check w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                role="option"
+                data-period-option="medium_term"
+                aria-selected="false"
+                onclick="selectPeriodOption('medium_term')"
+                class="w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-left text-xs 3xl:text-sm font-extrabold uppercase tracking-wider text-neutral-200 hover:bg-white/10 transition-all mt-1"
+              >
+                <div class="min-w-0">
+                  <div class="truncate">6 Bulan Terakhir</div>
+                  <div class="period-sub text-[10px] font-semibold normal-case tracking-normal text-neutral-400">Tren tengah tahun</div>
+                </div>
+                <svg class="period-check hidden w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                role="option"
+                data-period-option="short_term"
+                aria-selected="false"
+                onclick="selectPeriodOption('short_term')"
+                class="w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-left text-xs 3xl:text-sm font-extrabold uppercase tracking-wider text-neutral-200 hover:bg-white/10 transition-all mt-1"
+              >
+                <div class="min-w-0">
+                  <div class="truncate">4 Minggu Terakhir</div>
+                  <div class="period-sub text-[10px] font-semibold normal-case tracking-normal text-neutral-400">Sedang sering diputar</div>
+                </div>
+                <svg class="period-check hidden w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive Grid Kartu (1 col HP kecil -> 2 col HP lebar/tablet -> 4 col Desktop/TV) -->
+      <div id="artistsGrid" class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 3xl:gap-8"></div>
+
+      <!-- Tombol Buka / Tutup Daftar Riwayat Lengkap -->
+      <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+        <button id="toggleHistoryBtn" type="button" onclick="toggleHistoryTable()" class="w-full sm:w-auto px-5 py-3 3xl:px-7 3xl:py-4 rounded-2xl bg-black hover:bg-neutral-900 text-limeNeon font-extrabold text-xs sm:text-sm 3xl:text-base uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
+          <span id="toggleHistoryLabel">Lihat Daftar Riwayat Lengkap</span>
+          <svg id="toggleHistoryChevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button type="button" onclick="exportCurrentHistoryJson()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-100 border border-black/10 text-xs font-extrabold uppercase tracking-wider transition-all">
+            Ekspor JSON
+          </button>
+          <button type="button" onclick="hydrateOEmbedImages(true)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-100 border border-black/10 text-xs font-extrabold uppercase tracking-wider transition-all">
+            Segarkan Foto Spotify
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Riwayat Lengkap (Expandable) -->
+      <div id="historyTableSection" class="hidden rounded-3xl bg-white border border-black/10 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-6 border-b border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl 3xl:text-2xl uppercase">Daftar Riwayat Dengar Lengkap</h3>
+            <p id="historyCountCaption" class="text-xs text-neutral-500 font-medium mt-0.5">Menampilkan seluruh rekaman lagu</p>
+          </div>
+          <input
+            id="historySearchInput"
+            type="text"
+            oninput="renderHistoryTable()"
+            placeholder="Cari judul lagu atau artis..."
+            class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-neutral-100 border border-black/10 text-xs sm:text-sm font-medium focus:bg-white transition-colors"
+          />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-black/10 bg-neutral-50 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-500">
+                <th class="py-3 px-3 sm:px-6 w-14">#</th>
+                <th class="py-3 px-3 sm:px-4">Lagu & Artis</th>
+                <th class="py-3 px-3 sm:px-4 hidden md:table-cell">Sumber / Album</th>
+                <th class="py-3 px-3 sm:px-4">Waktu / Putaran</th>
+                <th class="py-3 px-3 sm:px-6 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" class="divide-y divide-neutral-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         1 PANEL TERPADU: SINKRON PERANGKAT & CLOUD
+         ===================================================================== -->
+    <section id="syncUnifiedPanel" class="rounded-3xl bg-white/95 border border-black/10 shadow-[0_18px_50px_rgba(10,10,18,0.06)] p-4 sm:p-7 3xl:p-10 space-y-5">
+      <!-- Header Panel + Switcher Laptop / HP -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-black/10 pb-4">
+        <div>
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-violetGlow">
+            CLOUD BRIDGE & JEMBATAN PERANGKAT
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl 3xl:text-4xl uppercase tracking-tight mt-0.5">
+            SINKRON PERANGKAT & CLOUD
+          </h2>
+        </div>
+
+        <div class="inline-flex bg-neutral-100 border border-black/10 rounded-2xl p-1 self-start md:self-auto">
+          <button id="deviceTabDesktop" type="button" onclick="switchDeviceSyncTab('desktop')" class="px-3.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all">
+            Laptop (PC/Mac)
+          </button>
+          <button id="deviceTabMobile" type="button" onclick="switchDeviceSyncTab('mobile')" class="px-3.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-white transition-all">
+            HP (Android / iOS)
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Dark Action Box -->
+      <div class="rounded-2xl bg-inkBlack text-white p-4 sm:p-6 space-y-5 border border-black">
+        <!-- Tab Laptop (PC/Mac) -->
+        <div id="syncPanelDesktop" class="space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                <span id="bridgeStatusDot" class="relative w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="bridgeStatusText">Menunggu Koneksi Desktop</span>
+              </div>
+              <p class="text-xs sm:text-sm text-neutral-300 max-w-2xl leading-relaxed">
+                Jembatan <strong class="text-white">Spotify Desktop Cloud</strong> mengirim lagu aktif, posisi detik lirik, foto artis & sampul album resmi Spotify, serta otomatis menggabungkan arsip <span class="text-limeNeon font-semibold">Extended Streaming History</span> dari folder <code class="text-white/90">Downloads</code>.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button type="button" onclick="connectDesktopBridgeNow()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-limeNeon hover:brightness-95 active:scale-95 text-black text-xs font-extrabold uppercase tracking-wider transition-all">
+                Hubungkan Spotify Desktop
+              </button>
+              <button type="button" onclick="downloadWindowsBridgeBat()" class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-extrabold uppercase tracking-wider transition-all">
+                Pasang Jembatan (.bat)
+              </button>
+              <button type="button" onclick="downloadBridgePythonScript()" class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-extrabold uppercase tracking-wider transition-all">
+                Unduh .py
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab HP (Android / iOS) -->
+        <div id="syncPanelMobile" class="hidden space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violetGlow/20 border border-violetGlow/40 text-[11px] font-extrabold uppercase tracking-wider text-violet-200">
+                SINKRON HP TANPA KOMPUTER
+              </div>
+              <p class="text-xs sm:text-sm text-neutral-300 max-w-2xl leading-relaxed">
+                Di HP Anda dapat mengimpor file riwayat resmi Spotify (<code class="text-limeNeon">Streaming_History_Audio*.json</code> / <code class="text-limeNeon">endsong*.json</code>), menarik data langsung via <strong class="text-white">Spotify OAuth / ListenBrainz</strong>, atau menempelkan <strong class="text-white">Kode Sync Online</strong> dari Laptop di bawah ini.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button type="button" onclick="triggerJsonFileUpload()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-limeNeon hover:brightness-95 text-black text-xs font-extrabold uppercase tracking-wider transition-all">
+                Impor File JSON Spotify
+              </button>
+              <button type="button" onclick="openConnectModal('oauth')" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-extrabold uppercase tracking-wider transition-all">
+                Login OAuth 2.0
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baris Kode Sync Online (Cloud Bridge) -->
+        <div class="pt-4 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-neutral-400">
+              KODE SYNC ONLINE:
+            </span>
+            <span id="syncCodeDisplay" class="px-3.5 py-1.5 rounded-xl bg-limeNeon/10 border border-limeNeon/40 text-limeNeon font-mono text-xs sm:text-sm font-bold tracking-wider">
+              W27-000000
+            </span>
+            <button type="button" onclick="copySyncCode()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-extrabold uppercase tracking-wider transition-all">
+              Salin
+            </button>
+            <button type="button" onclick="pullCloudSyncNow()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-limeNeon text-[11px] font-extrabold uppercase tracking-wider transition-all">
+              Sinkron Online
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 w-full lg:w-auto">
+            <input
+              id="remoteSyncCodeInput"
+              type="text"
+              placeholder="Tempel Kode Sync (W27-...)"
+              class="flex-1 lg:w-56 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder-neutral-400 text-xs font-mono uppercase focus:bg-white/15"
+            />
+            <button type="button" onclick="followRemoteSyncCode()" class="px-4 py-2 rounded-xl bg-violetGlow hover:brightness-110 text-white text-xs font-extrabold uppercase tracking-wider shrink-0 transition-all">
+              Pantau Online
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       HALAMAN 2: PANGGUNG LIRIK KARAOKE & LAYAR PENUH DESKTOP (ESC TO EXIT)
+       ===================================================================== -->
+  <section id="lyricsPage" class="hidden flex-1 tv-container px-3 sm:px-6 lg:px-8 3xl:px-12 py-4 sm:py-6">
+    <!-- Top Back Row (Sembunyi saat Fullscreen Desktop) -->
+    <div id="lyricsTopBackRow" class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <button type="button" onclick="switchPage('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-black/10 hover:bg-neutral-100 text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Kembali ke Beranda</span>
+      </button>
+
+      <!-- Mobile Collapsible Tracklist Trigger -->
+      <button id="mobileTracklistToggleBtn" type="button" onclick="toggleMobileLyricsList()" class="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black text-limeNeon text-xs font-extrabold uppercase tracking-wider">
+        <span>Daftar Lagu</span>
+        <span id="mobileTracklistArrow">▾</span>
+      </button>
+    </div>
+
+    <!-- Main Stage Shell -->
+    <div id="lyricsStageShell" class="relative rounded-3xl bg-[#0A0516] text-white border border-white/10 shadow-2xl overflow-hidden min-h-[76dvh] lg:h-[82dvh]">
+      <!-- Ambient Blurred Album Background -->
+      <div id="lyricsAmbientBg" class="absolute inset-0 bg-cover bg-center opacity-25 blur-3xl scale-110 transition-all duration-700 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-[#0A0516]/80 to-black/95 pointer-events-none"></div>
+
+      <!-- ESC Fullscreen Hint Banner -->
+      <div id="fullscreenEscHint" class="hidden absolute top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-black/80 border border-limeNeon/50 text-limeNeon text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-2xl backdrop-blur-md transition-opacity duration-500">
+        Tekan <span class="px-2 py-0.5 mx-1 rounded bg-limeNeon text-black">ESC</span> untuk kembali ke layar normal
+      </div>
+
+      <!-- Layout Grid: Sidebar + Main Lyrics Stage -->
+      <div id="lyricsLayoutGrid" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 h-full">
+
+        <!-- Sidebar Daftar Lagu -->
+        <aside id="lyricsSidebarWrapper" class="hidden lg:flex lg:col-span-4 xl:col-span-3 flex-col border-b lg:border-b-0 lg:border-r border-white/10 bg-black/40 backdrop-blur-md max-h-[42dvh] lg:max-h-full overflow-hidden">
+          <div class="p-4 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-widest text-limeNeon">ANTRIAN LIRIK</div>
+              <div class="font-display text-base uppercase">Daftar Lagu</div>
+            </div>
+            <span id="lyricsPoolCount" class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-neutral-300">0</span>
+          </div>
+          <div id="lyricsSidebarList" class="flex-1 overflow-y-auto thin-scroll p-2.5 space-y-1.5"></div>
+        </aside>
+
+        <!-- Main Lyrics Stage -->
+        <div class="lg:col-span-8 xl:col-span-9 flex flex-col h-full min-h-[70dvh] lg:min-h-0 p-4 sm:p-6 3xl:p-10">
+          <!-- Active Track Banner -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-white/10 pb-3.5 sm:pb-4 shrink-0">
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+              <img
+                id="lyricsActiveCover"
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23120826'/%3E%3Ccircle cx='40' cy='40' r='16' fill='none' stroke='%23C5FF00' stroke-width='3'/%3E%3C/svg%3E"
+                alt="Sampul lagu aktif"
+                data-fallback-label="W27"
+                data-is-artist="0"
+                referrerpolicy="no-referrer"
+                onerror="handleBrokenSpotifyImg(this)"
+                class="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 3xl:w-20 3xl:h-20 rounded-2xl object-cover border border-white/20 shadow-lg shrink-0 bg-stageDeep"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="lyricsTimeBadge" class="text-[11px] font-mono text-neutral-400">00:00 / 03:30</span>
+                </div>
+                <h2 id="lyricsActiveTitle" class="font-display text-lg sm:text-2xl 3xl:text-4xl leading-tight truncate mt-0.5">
+                  Die With A Smile
+                </h2>
+                <p id="lyricsActiveArtist" class="text-xs sm:text-sm 3xl:text-lg text-neutral-300 truncate">
+                  Lady Gaga, Bruno Mars
+                </p>
+              </div>
+            </div>
+
+            <!-- Stage Display Controls -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="toggleLyricsFontSize()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-extrabold uppercase tracking-wider transition-all" title="Ubah ukuran teks lirik">
+                Aa
+              </button>
+              <button id="lyricsStyleBtn" type="button" onclick="cycleLyricsStyle()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-extrabold uppercase tracking-wider transition-all">
+                Gaya: Neon
+              </button>
+              <button id="lyricsFullscreenBtn" type="button" onclick="toggleLyricsFullscreen()" class="px-3.5 py-2 rounded-xl bg-limeNeon hover:brightness-95 text-black text-[11px] font-extrabold uppercase tracking-wider transition-all flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+                </svg>
+                <span id="lyricsFullscreenLabel">Layar Penuh</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scrollable Lyrics Lines Container -->
+          <div id="lyricsLinesContainer" class="flex-1 overflow-y-auto thin-scroll py-8 sm:py-12 px-2 sm:px-6 space-y-5 sm:space-y-6 text-center select-none">
+            <div class="text-neutral-400 text-sm font-medium">Memuat lirik tersinkron...</div>
+          </div>
+
+          <!-- Playback & Calibration Footer -->
+          <div class="shrink-0 pt-3.5 border-t border-white/10 space-y-3">
+            <!-- Seek Progress Bar -->
+            <div class="flex items-center gap-3">
+              <span id="lyricsCurTime" class="text-[11px] font-mono text-neutral-400 w-10 text-right">00:00</span>
+              <input
+                id="lyricsProgressRange"
+                type="range"
+                min="0"
+                max="210"
+                step="0.1"
+                value="0"
+                oninput="seekLyricsProgress(this.value)"
+                class="flex-1 accent-[#C5FF00] h-1.5 rounded-lg cursor-pointer"
+              />
+              <span id="lyricsDurTime" class="text-[11px] font-mono text-neutral-400 w-10">03:30</span>
+            </div>
+
+            <!-- Buttons Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <!-- Transport -->
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="prevLyricTrack()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Lagu sebelumnya">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button id="lyricsPlayPauseBtn" type="button" onclick="toggleLyricsPlayback()" class="px-5 h-10 rounded-xl bg-limeNeon hover:brightness-95 text-black font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition-all">
+                  <span id="lyricsPlayPauseText">Putar</span>
+                </button>
+                <button type="button" onclick="nextLyricTrack()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Lagu berikutnya">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+              </div>
+
+              <!-- Kalibrasi Offset & Speed -->
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                <span class="text-neutral-400 uppercase tracking-wider mr-1">Offset:</span>
+                <button type="button" onclick="adjustLyricsOffset(-0.5)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">-0.5s</button>
+                <button id="lyricsOffsetVal" type="button" onclick="resetLyricsOffset()" class="px-2.5 py-1.5 rounded-lg bg-white/15 text-limeNeon font-mono">0.0s</button>
+                <button type="button" onclick="adjustLyricsOffset(0.5)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">+0.5s</button>
+                <select id="lyricsSpeedSelect" onchange="setLyricsSpeed(this.value)" aria-label="Kecepatan lirik" class="ml-1 px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white text-[11px] font-bold cursor-pointer">
+                  <option value="0.9" class="text-black">0.9x</option>
+                  <option value="1" selected class="text-black">1.0x</option>
+                  <option value="1.1" class="text-black">1.1x</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODAL KONEKSI (2 TAB: LIVE SYNC GRATIS & OAUTH / JSON)
+       ===================================================================== -->
+  <div id="connectModal" onclick="if(event.target===this)closeConnectModal()" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-xl rounded-3xl bg-[#0D0D12] text-white border border-white/15 shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-limeNeon">KONEKSI DATA SPOTIFY</div>
+          <h3 class="font-display text-xl uppercase">Hubungkan Akun</h3>
+        </div>
+        <button type="button" onclick="closeConnectModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Tutup modal">
+          ✕
+        </button>
+      </div>
+
+      <!-- 2-Column Tab Switcher (Tanpa Profil Lokal) -->
+      <div class="px-5 sm:px-6 pt-4">
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10">
+          <button id="modalTabLive" type="button" onclick="switchConnectModalTab('live')" class="py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-limeNeon text-black transition-all">
+            Live Sync Gratis
+          </button>
+          <button id="modalTabOAuth" type="button" onclick="switchConnectModalTab('oauth')" class="py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-neutral-300 hover:bg-white/10 transition-all">
+            OAuth / JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto thin-scroll space-y-5">
+        <!-- TAB 1: LIVE SYNC GRATIS -->
+        <div id="modalPanelLive" class="space-y-4">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-limeNeon">
+              1. Spotify Desktop Live Bridge
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              Deteksi otomatis lagu yang sedang diputar di aplikasi Spotify Desktop Windows/Mac, langsung mengambil foto artis & sampul album resmi Spotify, serta menggabungkan arsip riwayat dengar Anda.
+            </p>
+            <button type="button" onclick="connectDesktopBridgeNow(); closeConnectModal();" class="w-full py-3.5 px-4 rounded-2xl bg-neutral-900 hover:bg-neutral-800 border border-limeNeon/80 text-limeNeon text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all">
+              HUBUNGKAN SPOTIFY DESKTOP
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="downloadWindowsBridgeBat()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold uppercase tracking-wider">
+                Pasang (.bat)
+              </button>
+              <button type="button" onclick="downloadBridgePythonScript()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold uppercase tracking-wider">
+                Unduh (.py)
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-violet-300">
+              2. ListenBrainz Live Sync (Gratis Tanpa API Key)
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              Masukkan username ListenBrainz Anda untuk menarik riwayat dengar terbaru & Top Artis/Lagu secara langsung ke Wrapped 2027.
+            </p>
+            <form onsubmit="handleListenBrainzSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="listenBrainzUsernameInput"
+                type="text"
+                placeholder="Username ListenBrainz..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs sm:text-sm text-white placeholder-neutral-400"
+              />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-violetGlow hover:brightness-110 text-white text-xs font-extrabold uppercase tracking-wider">
+                Tarik Data
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 2: OAUTH 2.0 / IMPOR JSON -->
+        <div id="modalPanelOAuth" class="hidden space-y-4">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-limeNeon">
+              1. Login Resmi Spotify OAuth 2.0 (PKCE)
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              Masukkan <strong>Client ID</strong> dari Spotify Developer Dashboard untuk langsung menarik Top Artis, Top Lagu (4 minggu, 6 bulan, 1 tahun), dan 50 lagu terakhir akun Anda.
+            </p>
+            <div class="text-[11px] text-neutral-400 bg-black/40 rounded-xl p-2.5 border border-white/10 break-all">
+              Redirect URI: <code id="oauthRedirectUriDisplay" class="text-limeNeon"></code>
+            </div>
+            <input
+              id="spotifyClientIdInput"
+              type="text"
+              placeholder="Tempel Spotify Client ID (32 karakter)..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs sm:text-sm text-white font-mono placeholder-neutral-400"
+            />
+            <button type="button" onclick="startSpotifyOAuthLogin()" class="w-full py-3 rounded-xl bg-limeNeon hover:brightness-95 text-black text-xs font-extrabold uppercase tracking-wider transition-all">
+              Login Resmi Spotify (OAuth 2.0)
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-violet-300">
+              2. Impor Extended Streaming History (.json)
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              Unggah satu atau banyak file <code class="text-white">Streaming_History_Audio*.json</code> / <code class="text-white">endsong*.json</code> dari <span class="text-limeNeon">spotify.com/account/privacy</span> untuk menghitung total putaran penuh sejak tahun pertama akun dibuat.
+            </p>
+            <button type="button" onclick="triggerJsonFileUpload()" class="w-full py-3 rounded-xl bg-violetGlow hover:brightness-110 text-white text-xs font-extrabold uppercase tracking-wider transition-all">
+              Pilih File JSON Riwayat Spotify
+            </button>
+          </div>
+
+          <div class="pt-1 flex justify-end">
+            <button type="button" onclick="resetToDemoMode()" class="text-xs font-bold text-neutral-400 hover:text-white underline">
+              Reset ke Data Demo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input untuk Impor JSON (Multi-file) -->
+  <input id="jsonImportFileInput" type="file" accept=".json,application/json" multiple class="hidden" onchange="handleJsonFilesImport(event)" />
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-black/10 bg-white/80 py-5 px-4 text-center text-xs text-neutral-500">
+    <div class="tv-container flex items-center justify-center gap-2">
+      <span class="font-bold text-inkBlack">WRAPPED 2027 • SPOTIFY LIVE TRACKER</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT APPLICATION ENGINE (BERSIH, UTUH, BEBAS SYNTAX ERROR)
+       ===================================================================== -->
+  <script>
+    // ==================== 1. SAFE STORAGE & UTILITIES ====================
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+    function safeRemoveStorage(key) {
+      try { localStorage.removeItem(key); } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatNumber(n) {
+      return Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function formatClock(seconds) {
+      const s = Math.max(0, Math.floor(Number(seconds) || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return 'Baru saja';
+      const diffSec = Math.max(1, Math.floor((Date.now() - Number(ts)) / 1000));
+      if (diffSec < 60) return 'Baru saja';
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${mins} menit lalu`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs} jam lalu`;
+      const days = Math.floor(hrs / 24);
+      if (days < 30) return `${days} hari lalu`;
+      return new Date(Number(ts)).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // Parser timestamp lintas browser (Safari/Chrome) untuk ISO, "YYYY-MM-DD HH:mm", maupun epoch
+    function parseFlexibleTimestamp(raw) {
+      if (raw == null || raw === '') return 0;
+      if (typeof raw === 'number' && Number.isFinite(raw)) {
+        return raw < 1e12 ? raw * 1000 : raw;
+      }
+      const str = String(raw).trim();
+      if (!str) return 0;
+      if (/^\d+$/.test(str)) {
+        const num = Number(str);
+        return num < 1e12 ? num * 1000 : num;
+      }
+      const isoCandidate = str.includes(' ') && !str.includes('T') ? str.replace(' ', 'T') : str;
+      const parsed = Date.parse(isoCandidate);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function showToast(message, type = 'info') {
+      let stack = document.getElementById('toastStack');
+      if (!stack) {
+        // Create toast stack if it doesn't exist (for early initialization)
+        stack = document.createElement('div');
+        stack.id = 'toastStack';
+        stack.className = 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[10000] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none';
+        document.body.appendChild(stack);
+      }
+      const el = document.createElement('div');
+      const tone = type === 'success'
+        ? 'bg-black text-limeNeon border-limeNeon/50'
+        : type === 'error'
+          ? 'bg-red-950 text-red-100 border-red-400/50'
+          : 'bg-[#121218] text-white border-white/20';
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold leading-snug transition-all duration-300 opacity-0 translate-y-2 ${tone}`;
+      el.textContent = String(message || '');
+      stack.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('opacity-0', 'translate-y-2');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 320);
+      }, 3600);
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Berhasil disalin!') {
+      const value = String(text || '');
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = value;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (ok) {
+          showToast(successMsg, 'success');
+          return true;
+        }
+      } catch {}
+      showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
+      return false;
+    }
+
+    async function fetchWithShortTimeout(url, timeoutMs = 6000, options = {}) {
+      if (!url) return Promise.reject(new Error('URL kosong'));
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const promise = fetch(url, { ...options, signal: controller.signal });
+      // Pastikan timer selalu dibersihkan
+      promise.finally(() => clearTimeout(timer));
+      return promise;
+    }
+
+    async function fetchJsonWithCorsFallback(url, timeoutMs = 5500) {
+      const candidates = [
+        url,
+        `https://corsproxy.io/?${encodeURIComponent(url)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+        `https://cors-anywhere.herokuapp.com/${encodeURIComponent(url)}`,
+        // Tambahan fallback: pakai query parameter langsung tanpa proxy
+      ];
+      let lastError = null;
+      for (const target of candidates) {
+        try {
+          const res = await fetchWithShortTimeout(target, timeoutMs);
+          if (!res.ok) {
+            lastError = new Error(`HTTP ${res.status}`);
+            continue;
+          }
+          const text = await res.text();
+          if (!text) {
+            lastError = new Error('Empty response');
+            continue;
+          }
+          const parsed = JSON.parse(text);
+          if (parsed != null) return parsed;
+        } catch (err) {
+          lastError = err;
+          continue;
+        }
+      }
+      // Jika semua proxy gagal, coba langsung fetch (mungkin work di domain tertentu)
+      try {
+        const res = await fetchWithShortTimeout(url, timeoutMs);
+        if (res.ok) {
+          const text = await res.text();
+          if (text) {
+            const parsed = JSON.parse(text);
+            if (parsed != null) return parsed;
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    function getOrCreateSyncCode() {
+      const existing = safeGetStorage('wrapped2027_sync_code_v1');
+      if (existing && /^W27-[A-Z0-9]{6}$/i.test(existing)) return existing.toUpperCase();
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let body = '';
+      for (let i = 0; i < 6; i++) {
+        body += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const created = `W27-${body}`;
+      safeSetStorage('wrapped2027_sync_code_v1', created);
+      return created;
+    }
+
+    // ==================== 2. CONSTANTS & DEMO DATASET ====================
+    const STORAGE_STATE_KEY = 'wrapped2027_app_state_v3';
+    const SPOTIFY_ART_CACHE_KEY = 'wrapped2027_spotify_art_cache_v7';
+    const CLOUD_BASE_URL = 'https://kvdb.io/A9r8Wrapped2027Sync';
+    const PERIOD_LABELS = {
+      all: 'Semua Waktu (2027)',
+      medium_term: '6 Bulan Terakhir',
+      short_term: '4 Minggu Terakhir',
+    };
+    const LYRIC_STYLES = [
+      { key: 'neon', label: 'Neon' },
+      { key: 'classic', label: 'Klasik' },
+      { key: 'minimal', label: 'Minimal' },
+    ];
+    const LYRIC_FONT_SIZES = [
+      'text-lg sm:text-2xl 3xl:text-4xl',
+      'text-xl sm:text-3xl 3xl:text-5xl',
+      'text-2xl sm:text-4xl 3xl:text-6xl',
+    ];
+
+    function createDemoDataset() {
+      const now = Date.now();
+      const artists = [
+        {
+          name: 'Lady Gaga',
+          plays: 194,
+          subtitle: 'Pop • 194× diputar',
+          spotifyUrl: 'https://open.spotify.com/artist/1HY2Jd0NmPuamShAr6KMms',
+          image: '',
+        },
+        {
+          name: 'Bruno Mars',
+          plays: 172,
+          subtitle: 'Pop / Soul • 172× diputar',
+          spotifyUrl: 'https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C',
+          image: '',
+        },
+        {
+          name: 'The Weeknd',
+          plays: 158,
+          subtitle: 'R&B / Synth • 158× diputar',
+          spotifyUrl: 'https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ',
+          image: '',
+        },
+        {
+          name: 'Hindia',
+          plays: 146,
+          subtitle: 'Indie Rock • 146× diputar',
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Perunggu',
+          plays: 131,
+          subtitle: 'Rock Alternatif • 131× diputar',
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Tulus',
+          plays: 118,
+          subtitle: 'Pop Indonesia • 118× diputar',
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Wijaya 80',
+          plays: 97,
+          subtitle: 'Retro Pop • 97× diputar',
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'HIVI!',
+          plays: 86,
+          subtitle: 'Pop Akustik • 86× diputar',
+          spotifyUrl: '',
+          image: '',
+        },
+      ];
+
+      const tracks = [
+        {
+          name: 'Die With A Smile',
+          artist: 'Lady Gaga, Bruno Mars',
+          album: 'MAYHEM',
+          plays: 88,
+          durationSec: 251,
+          playedAt: now - 2 * 60000,
+          spotifyUrl: 'https://open.spotify.com/track/2plbrEY59IikOBgBGLjaoe',
+          image: '',
+        },
+        {
+          name: 'Ini Abadi',
+          artist: 'Perunggu',
+          album: 'Memorandum',
+          plays: 74,
+          durationSec: 242,
+          playedAt: now - 6 * 60000,
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Secukupnya',
+          artist: 'Hindia',
+          album: 'Menari Dengan Bayangan',
+          plays: 69,
+          durationSec: 205,
+          playedAt: now - 18 * 60000,
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Hati-Hati di Jalan',
+          artist: 'Tulus',
+          album: 'Manusia',
+          plays: 62,
+          durationSec: 242,
+          playedAt: now - 35 * 60000,
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Terakhir Kali',
+          artist: 'Wijaya 80',
+          album: 'Single',
+          plays: 57,
+          durationSec: 214,
+          playedAt: now - 54 * 60000,
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Blinding Lights',
+          artist: 'The Weeknd',
+          album: 'After Hours',
+          plays: 53,
+          durationSec: 200,
+          playedAt: now - 78 * 60000,
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Remaja',
+          artist: 'HIVI!',
+          album: 'Kereta Kencan',
+          plays: 47,
+          durationSec: 218,
+          playedAt: now - 120 * 60000,
+          spotifyUrl: '',
+          image: '',
+        },
+        {
+          name: 'Locked Out of Heaven',
+          artist: 'Bruno Mars',
+          album: 'Unorthodox Jukebox',
+          plays: 42,
+          durationSec: 233,
+          playedAt: now - 165 * 60000,
+          spotifyUrl: '',
+          image: '',
+        },
+      ];
+
+      const recent = tracks.map((t, i) => ({
+        ...t,
+        subtitle: `${t.artist} • ${formatRelativeTime(now - (i + 1) * 360000)}`,
+        source: 'Spotify Demo',
+      }));
+
+      const formattedTracks = tracks.map((t) => ({
+        ...t,
+        subtitle: `${t.artist} • ${t.plays}× diputar`,
+      }));
+
+      // Bucket periode bawaan agar filter 6 Bulan & 4 Minggu langsung berfungsi di Mode Demo
+      const medArtists = [artists[3], artists[0], artists[4], artists[1], artists[2], artists[5], artists[7], artists[6]].map((a, i) => {
+        const p = Math.max(18, Math.round(a.plays * (0.58 - i * 0.02)));
+        return { ...a, plays: p, subtitle: `${a.subtitle.split('•')[0].trim()} • ${p}× (6 bln)` };
+      });
+      const shortArtists = [artists[4], artists[3], artists[0], artists[5], artists[1], artists[2], artists[6], artists[7]].map((a, i) => {
+        const p = Math.max(6, Math.round(a.plays * (0.24 - i * 0.01)));
+        return { ...a, plays: p, subtitle: `${a.subtitle.split('•')[0].trim()} • ${p}× (4 mgg)` };
+      });
+      const medTracks = [tracks[1], tracks[0], tracks[2], tracks[4], tracks[3], tracks[5], tracks[6], tracks[7]].map((t) => {
+        const p = Math.max(12, Math.round(t.plays * 0.55));
+        return { ...t, plays: p, subtitle: `${t.artist} • ${p}× diputar (6 bln)` };
+      });
+      const shortTracks = [tracks[2], tracks[4], tracks[0], tracks[1], tracks[6], tracks[3], tracks[5], tracks[7]].map((t) => {
+        const p = Math.max(4, Math.round(t.plays * 0.22));
+        return { ...t, plays: p, subtitle: `${t.artist} • ${p}× diputar (4 mgg)` };
+      });
+
+      return {
+        artists,
+        tracks: formattedTracks,
+        recent,
+        allHistory: [...recent],
+        periodBuckets: {
+          medium_term: { artists: medArtists, tracks: medTracks },
+          short_term: { artists: shortArtists, tracks: shortTracks },
+        },
+        stats: {
+          totalPlays: 1428,
+          totalMinutes: 5190,
+          uniqueArtists: 42,
+          uniqueTracks: 126,
+        },
+      };
+    }
+
+    // ==================== 3. APPLICATION STATE ====================
+    const demoInit = createDemoDataset();
+    const appState = {
+      connectionMode: 'demo',
+      profileName: 'Demo Listener',
+      syncCode: getOrCreateSyncCode(),
+      remoteWatchCode: '',
+      activePage: 'home',
+      activeGridTab: 'artists',
+      activePeriod: 'all',
+      historyExpanded: false,
+      desktopBridgeOnline: false,
+      desktopPollTimer: null,
+      cloudPollTimer: null,
+      lastDesktopHistorySig: '',
+      artists: demoInit.artists,
+      tracks: demoInit.tracks,
+      recent: demoInit.recent,
+      allHistory: demoInit.allHistory,
+      periodBuckets: demoInit.periodBuckets,
+      stats: demoInit.stats,
+      lyrics: {
+        selectedIndex: 0,
+        trackKey: '',
+        lines: [],
+        isSynced: false,
+        isPlaying: false,
+        currentTime: 0,
+        duration: 210,
+        offset: 0,
+        speed: 1,
+        style: 'neon',
+        fontSizeLevel: 1,
+        activeLineIdx: -1,
+        tickerTimer: null,
+        isFullscreen: false,
+        escHintTimer: null,
+      },
+    };
+
+    // ==================== 4. SPOTIFY OFFICIAL ARTWORK ENGINE (100% CDN SPOTIFY) ====================
+    const spotifyArtCache = new Map();
+    const spotifyArtFailTimestamps = new Map();
+    const knownArtistSpotifyUrlMap = new Map();
+    const artistSampleSpotifyTrackMap = new Map();
+    const oembedInFlightMap = new Map();
+    const lyricsCacheMap = new Map();
+
+    // Queue pembatas paralel agar tidak terkena HTTP 429 Spotify oEmbed
+    let oembedActiveCount = 0;
+    const oembedQueue = [];
+
+    function runThrottledOEmbed(fn) {
+      return new Promise((resolve, reject) => {
+        const execute = async () => {
+          oembedActiveCount += 1;
+          try {
+            const res = await fn();
+            resolve(res);
+          } catch (err) {
+            reject(err);
+          } finally {
+            oembedActiveCount = Math.max(0, oembedActiveCount - 1);
+            if (oembedQueue.length > 0) {
+              const nextTask = oembedQueue.shift();
+              nextTask();
+            }
+          }
+        };
+        if (oembedActiveCount < 3) {
+          execute();
+        } else {
+          oembedQueue.push(execute);
+        }
+      });
+    }
+
+    function cleanExactArtistName(name) {
+      return String(name || '')
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function getPrimaryArtist(artistStr) {
+      const s = String(artistStr || '').trim();
+      if (!s) return '';
+      return s.split(/\s*(?:,|&|\bfeat\.?|\bft\.?|\bx\b|;|\|)\s*/i)[0].trim();
+    }
+
+    function strictArtistMatch(candidate, target) {
+      const c = cleanExactArtistName(candidate);
+      const t = cleanExactArtistName(target);
+      if (!c || !t) return false;
+      if (c === t) return true;
+      // Hanya izinkan perbedaan kata sandang "the" di depan
+      if (c.replace(/^the/, '') === t.replace(/^the/, '')) return true;
+      return false;
+    }
+
+    function normalizeSpotifyEntityUrl(rawUrl, expectedType) {
+      const s = String(rawUrl || '').trim();
+      if (!s) return '';
+      const uriMatch = s.match(/^spotify:(artist|track):([A-Za-z0-9]{22})$/i);
+      if (uriMatch) {
+        const t = uriMatch[1].toLowerCase();
+        if (expectedType && t !== expectedType) return '';
+        return `https://open.spotify.com/${t}/${uriMatch[2]}`;
+      }
+      const urlMatch = s.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(artist|track)\/([A-Za-z0-9]{22})/i);
+      if (urlMatch) {
+        const t = urlMatch[1].toLowerCase();
+        if (expectedType && t !== expectedType) return '';
+        return `https://open.spotify.com/${t}/${urlMatch[2]}`;
+      }
+      return '';
+    }
+
+    function isSpotifyCdnUrl(url) {
+      const u = String(url || '').toLowerCase();
+      return u.startsWith('https://') && (u.includes('scdn.co') || u.includes('spotifycdn.com'));
+    }
+
+    // Tolak sampul album (ab67616d) untuk kartu Top 8 Artis
+    function isValidSpotifyArtistPhoto(url) {
+      if (!isSpotifyCdnUrl(url)) return false;
+      return !String(url).toLowerCase().includes('ab67616d');
+    }
+
+    // Tolak foto profil artis (ab676161) untuk kartu Lagu / Banner / Sidebar
+    function isValidTrackCoverUrl(url) {
+      if (!isSpotifyCdnUrl(url)) return false;
+      return !String(url).toLowerCase().includes('ab676161');
+    }
+
+    function downgradeSpotifyImageUrl(url) {
+      const s = String(url || '');
+      if (s.includes('ab67616d0000b273')) return s.replace('ab67616d0000b273', 'ab67616d00001e02');
+      if (s.includes('ab6761610000e5eb')) return s.replace('ab6761610000e5eb', 'ab67616100005174');
+      return '';
+    }
+
+    function getInitials(label) {
+      const words = String(label || 'W27')
+        .replace(/[^A-Za-z0-9\s]/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (words.length === 0) return 'W27';
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    function makeSpotifyPlaceholder(label, isArtist = false) {
+      const txt = escapeHtml(getInitials(label));
+      if (isArtist) {
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='%23120826'/><circle cx='150' cy='155' r='54' fill='%231E182B' stroke='%23C5FF00' stroke-width='4' stroke-opacity='0.55'/><text x='150' y='170' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='40' fill='%23C5FF00'>${txt}</text><path d='M75 305c0-44 34-76 75-76s75 32 75 76' fill='%23181322' stroke='%23C5FF00' stroke-width='3' stroke-opacity='0.3'/></svg>`;
+        return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+      }
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect width='300' height='300' fill='%23120826'/><circle cx='150' cy='150' r='82' fill='none' stroke='%238B5CF6' stroke-width='3' stroke-opacity='0.5'/><circle cx='150' cy='150' r='36' fill='%231D1530' stroke='%23C5FF00' stroke-width='3'/><text x='150' y='158' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='22' fill='%23C5FF00'>${txt}</text></svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function handleBrokenSpotifyImg(imgEl) {
+      if (!imgEl) return;
+      const curSrc = imgEl.getAttribute('src') || '';
+      if (curSrc.startsWith('data:image/svg+xml')) {
+        imgEl.onerror = null;
+        return;
+      }
+      if (!imgEl.dataset.downgraded) {
+        const lower = downgradeSpotifyImageUrl(curSrc);
+        if (lower && lower !== curSrc) {
+          imgEl.dataset.downgraded = '1';
+          imgEl.src = lower;
+          return;
+        }
+      }
+      // Fallback ke placeholder SVG dengan label yang sesuai
+      const label = imgEl.dataset.fallbackLabel || 'W27';
+      const isArtist = imgEl.dataset.isArtist === '1';
+      imgEl.onerror = null; // Prevent infinite loop
+      imgEl.src = makeSpotifyPlaceholder(label, isArtist);
+    }
+
+    // Mengatur src gambar secara aman sekaligus memulihkan handler onerror
+    function setSafeImgSrc(imgEl, nextSrc, fallbackLabel = '', isArtist = false) {
+      if (!imgEl || !nextSrc) return;
+      if (fallbackLabel) imgEl.dataset.fallbackLabel = fallbackLabel;
+      imgEl.dataset.isArtist = isArtist ? '1' : '0';
+      if (imgEl.getAttribute('src') !== nextSrc) {
+        delete imgEl.dataset.downgraded;
+        imgEl.onerror = () => handleBrokenSpotifyImg(imgEl);
+        imgEl.src = nextSrc;
+      }
+    }
+
+    function getSpotifyCacheKey(item, type = 'track') {
+      if (!item) return '';
+      if (type === 'artist') {
+        return `artist::${cleanExactArtistName(getPrimaryArtist(item.name || ''))}`;
+      }
+      return `track::${cleanExactArtistName(item.name || '')}::${cleanExactArtistName(getPrimaryArtist(item.artist || ''))}`;
+    }
+
+    function loadPersistedSpotifyArtCache() {
+      try {
+        const raw = safeGetStorage(SPOTIFY_ART_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.entries(parsed).forEach(([k, v]) => {
+            if (v && v.image && isSpotifyCdnUrl(v.image)) {
+              spotifyArtCache.set(k, v);
+            }
+          });
+        }
+      } catch {}
+    }
+
+    function persistSpotifyArtCache() {
+      try {
+        const obj = {};
+        let count = 0;
+        spotifyArtCache.forEach((v, k) => {
+          if (count < 240 && v && v.image) {
+            obj[k] = v;
+            count += 1;
+          }
+        });
+        safeSetStorage(SPOTIFY_ART_CACHE_KEY, JSON.stringify(obj));
+      } catch {}
+    }
+
+    async function fetchSpotifyOEmbedMeta(spotifyUrl) {
+      const clean = normalizeSpotifyEntityUrl(spotifyUrl);
+      if (!clean) return null;
+      return runThrottledOEmbed(async () => {
+        // Coba banyak endpoint dan proxy
+        const endpoints = [
+          `https://open.spotify.com/oembed?url=${encodeURIComponent(clean)}`,
+          `https://corsproxy.io/?https://open.spotify.com/oembed?url=${encodeURIComponent(clean)}`,
+          `https://api.allorigins.win/raw?url=https://open.spotify.com/oembed?url=${encodeURIComponent(clean)}`,
+        ];
+        for (const endpoint of endpoints) {
+          try {
+            const res = await fetchWithShortTimeout(endpoint, 5000);
+            if (res.ok) {
+              const json = await res.json();
+              if (json && json.thumbnail_url) {
+                return { image: json.thumbnail_url, title: json.title || '', spotifyUrl: clean };
+              }
+            }
+          } catch {}
+        }
+        // Fallback: coba fetch langsung tanpa proxy (bisa work di beberapa kasus)
+        try {
+          const res = await fetchWithShortTimeout(`https://open.spotify.com/oembed?url=${encodeURIComponent(clean)}`, 5000);
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.thumbnail_url) {
+              return { image: json.thumbnail_url, title: json.title || '', spotifyUrl: clean };
+            }
+          }
+        } catch {}
+        return null;
+      });
+    }
+
+    async function discoverSpotifyArtistIdViaMusicBrainz(artistName) {
+      const target = getPrimaryArtist(artistName);
+      const norm = cleanExactArtistName(target);
+      if (!norm) return '';
+      if (knownArtistSpotifyUrlMap.has(norm)) return knownArtistSpotifyUrlMap.get(norm);
+      try {
+        // Coba berulang untuk MusicBrainz search
+        let foundUrl = '';
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const q = encodeURIComponent(`artist:"${target}"`);
+          const mbSearch = await fetchWithShortTimeout(`https://musicbrainz.org/ws/2/artist/?query=${q}&fmt=json&limit=4`, 5000);
+          if (!mbSearch.ok) continue;
+          const data = await mbSearch.json();
+          const match = (data.artists || []).find((a) => strictArtistMatch(a.name, target));
+          if (!match || !match.id) continue;
+          const mbDetail = await fetchWithShortTimeout(`https://musicbrainz.org/ws/2/artist/${match.id}?inc=url-rels&fmt=json`, 5000);
+          if (!mbDetail.ok) continue;
+          const detail = await mbDetail.json();
+          const spRel = (detail.relations || []).find((r) => r?.url?.resource && r.url.resource.includes('open.spotify.com/artist/'));
+          if (spRel && spRel.url && spRel.url.resource) {
+            const clean = normalizeSpotifyEntityUrl(spRel.url.resource, 'artist');
+            if (clean) {
+              knownArtistSpotifyUrlMap.set(norm, clean);
+              foundUrl = clean;
+              break; // Ditemukan, keluar dari loop retry
+            }
+          }
+        }
+        return foundUrl;
+      } catch {}
+      return '';
+    }
+
+    // Fallback khusus artis indie/lokal: ekstrak Spotify Artist ID dari embed lagu sampelnya
+    async function discoverSpotifyArtistUrlFromSampleTrack(artistName) {
+      const norm = cleanExactArtistName(artistName);
+      if (!norm) return '';
+      const sampleTrackUrl = artistSampleSpotifyTrackMap.get(norm);
+      if (!sampleTrackUrl) return '';
+      const idMatch = sampleTrackUrl.match(/\/track\/([A-Za-z0-9]{22})/i);
+      if (!idMatch) return '';
+      const embedUrl = `https://open.spotify.com/embed/track/${idMatch[1]}`;
+      const proxies = [
+        (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+      ];
+      for (const buildProxy of proxies) {
+        try {
+          const res = await fetchWithShortTimeout(buildProxy(embedUrl), 4500);
+          if (!res.ok) continue;
+          const html = await res.text();
+          if (!html) continue;
+          const matches = [...html.matchAll(/(?:spotify:artist:|open\.spotify\.com\/artist\/)([A-Za-z0-9]{22})/gi)];
+          const uniqueIds = [...new Set(matches.map((m) => m[1]))].slice(0, 4);
+          for (const aid of uniqueIds) {
+            const artUrl = `https://open.spotify.com/artist/${aid}`;
+            const meta = await fetchSpotifyOEmbedMeta(artUrl);
+            if (meta && isValidSpotifyArtistPhoto(meta.image) && (!meta.title || strictArtistMatch(meta.title, artistName))) {
+              knownArtistSpotifyUrlMap.set(norm, artUrl);
+              return artUrl;
+            }
+          }
+        } catch {}
+      }
+      return '';
+    }
+
+    // Pencarian Spotify Track ID murni lewat Deezer -> Songlink -> oEmbed Spotify
+    async function resolveSpotifyTrackClient(item) {
+      if (!item || !item.name) return null;
+      const directUrl = normalizeSpotifyEntityUrl(item.spotifyUrl || '', 'track');
+      if (directUrl) {
+        // Coba banyak kali, karena oEmbed kadang random
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const directMeta = await fetchSpotifyOEmbedMeta(directUrl);
+          if (directMeta && isValidTrackCoverUrl(directMeta.image)) {
+            return directMeta;
+          }
+        }
+      }
+
+      const primaryArt = getPrimaryArtist(item.artist || '');
+      const query = encodeURIComponent(`${item.name} ${primaryArt}`.trim());
+      try {
+        // Coba Deezer terlebih dahulu
+        const dz = await fetchJsonWithCorsFallback(`https://api.deezer.com/search?q=${query}&limit=5`, 5000);
+        const candidates = dz && Array.isArray(dz.data) ? dz.data : [];
+        const picked = candidates.find((c) => !primaryArt || strictArtistMatch(c?.artist?.name || '', primaryArt)) || candidates[0] || null;
+
+        if (picked && picked.link) {
+          // Coba SongLink
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const sl = await fetchJsonWithCorsFallback(`https://api.song.link/v1-alpha.1/links?url=${encodeURIComponent(picked.link)}`, 5500);
+            const spUrl = normalizeSpotifyEntityUrl(sl?.linksByPlatform?.spotify?.url || '', 'track');
+            if (spUrl) {
+              // Coba oEmbed berulang
+              for (let attempt = 0; attempt < 3; attempt++) {
+                const meta = await fetchSpotifyOEmbedMeta(spUrl);
+                if (meta && isValidTrackCoverUrl(meta.image)) {
+                  return meta;
+                }
+              }
+            }
+          }
+        }
+
+        // Jika ada picked.link tapi gagal semua di atas, coba direct URL dengan parameter yang berbeda
+        if (picked && picked.link) {
+          const spUrl = normalizeSpotifyEntityUrl(picked.link, 'track');
+          if (spUrl) {
+            for (let attempt = 0; attempt < 3; attempt++) {
+              const meta = await fetchSpotifyOEmbedMeta(spUrl);
+              if (meta && isValidTrackCoverUrl(meta.image)) {
+                return meta;
+              }
+            }
+          }
+        }
+      } catch {}
+
+      return null;
+    }
+        if (picked && picked.link) {
+          const sl = await fetchJsonWithCorsFallback(`https://api.song.link/v1-alpha.1/links?url=${encodeURIComponent(picked.link)}`, 5500);
+          const spUrl = normalizeSpotifyEntityUrl(sl?.linksByPlatform?.spotify?.url || '', 'track');
+          if (spUrl) {
+            const meta = await fetchSpotifyOEmbedMeta(spUrl);
+            if (meta && isValidTrackCoverUrl(meta.image)) {
+              const normArt = cleanExactArtistName(primaryArt);
+              if (normArt && !artistSampleSpotifyTrackMap.has(normArt)) {
+                artistSampleSpotifyTrackMap.set(normArt, spUrl);
+              }
+              return meta;
+            }
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    async function resolveSpotifyArtistClient(item) {
+      const artistName = getPrimaryArtist(item?.name || '');
+      if (!artistName) return null;
+      const norm = cleanExactArtistName(artistName);
+
+      // 1. Cek URL Spotify artist langsung / peta lokal
+      const directUrl = normalizeSpotifyEntityUrl(item.spotifyUrl || knownArtistSpotifyUrlMap.get(norm) || '', 'artist');
+      if (directUrl) {
+        // Coba berulang untuk mengatapi rate limit/timeout
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const meta = await fetchSpotifyOEmbedMeta(directUrl);
+          if (meta && isValidSpotifyArtistPhoto(meta.image) && (!meta.title || strictArtistMatch(meta.title, artistName))) {
+            return meta;
+          }
+        }
+      }
+
+      // 2. Discover exact Spotify Artist ID via MusicBrainz -> Spotify oEmbed
+      if (knownArtistSpotifyUrlMap.has(norm)) {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const discoveredUrl = knownArtistSpotifyUrlMap.get(norm);
+          const meta = await fetchSpotifyOEmbedMeta(discoveredUrl);
+          if (meta && isValidSpotifyArtistPhoto(meta.image) && (!meta.title || strictArtistMatch(meta.title, artistName))) {
+            return meta;
+          }
+        }
+      }
+
+      // 3. Discover via MusicBrainz (satu kali)
+      try {
+        const q = encodeURIComponent(`artist:"${artistName}"`);
+        const mbSearch = await fetchWithShortTimeout(`https://musicbrainz.org/ws/2/artist/?query=${q}&fmt=json&limit=4`, 5000);
+        if (!mbSearch.ok) return '';
+        const data = await mbSearch.json();
+        const match = (data.artists || []).find((a) => strictArtistMatch(a.name, artistName));
+        if (!match || !match.id) return '';
+
+        const mbDetail = await fetchWithShortTimeout(`https://musicbrainz.org/ws/2/artist/${match.id}?inc=url-rels&fmt=json`, 5000);
+        if (!mbDetail.ok) return '';
+        const detail = await mbDetail.json();
+        const spRel = (detail.relations || []).find((r) => r?.url?.resource && r.url.resource.includes('open.spotify.com/artist/'));
+        if (spRel && spRel.url && spRel.url.resource) {
+          const clean = normalizeSpotifyEntityUrl(spRel.url.resource, 'artist');
+          if (clean) {
+            knownArtistSpotifyUrlMap.set(norm, clean);
+            // Coba ambil meta
+            for (let attempt = 0; attempt < 3; attempt++) {
+              const meta = await fetchSpotifyOEmbedMeta(clean);
+              if (meta && isValidSpotifyArtistPhoto(meta.image) && (!meta.title || strictArtistMatch(meta.title, artistName))) {
+                return meta;
+              }
+            }
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    async function resolveSpotifyArtwork(item, type = 'track') {
+      const key = getSpotifyCacheKey(item, type);
+      if (!key) return null;
+
+      const cached = spotifyArtCache.get(key);
+      if (cached && cached.image) {
+        const valid = type === 'artist' ? isValidSpotifyArtistPhoto(cached.image) : isValidTrackCoverUrl(cached.image);
+        if (valid) {
+          propagateSpotifyArtworkEverywhere(item, type, cached);
+          return cached;
+        }
+      }
+
+      const failAt = spotifyArtFailTimestamps.get(key) || 0;
+      if (failAt && Date.now() - failAt < 45000) return null;
+
+      if (oembedInFlightMap.has(key)) return oembedInFlightMap.get(key);
+
+      const job = (async () => {
+        try {
+          const result = type === 'artist'
+            ? await resolveSpotifyArtistClient(item)
+            : await resolveSpotifyTrackClient(item);
+          if (result && result.image) {
+            spotifyArtCache.set(key, result);
+            spotifyArtFailTimestamps.delete(key);
+            persistSpotifyArtCache();
+            propagateSpotifyArtworkEverywhere(item, type, result);
+            return result;
+          }
+          spotifyArtFailTimestamps.set(key, Date.now());
+          return null;
+        } catch {
+          spotifyArtFailTimestamps.set(key, Date.now());
+          return null;
+        } finally {
+          oembedInFlightMap.delete(key);
+        }
+      })();
+
+      oembedInFlightMap.set(key, job);
+      return job;
+    }
+
+    function propagateSpotifyArtworkEverywhere(item, type, resolved) {
+      if (!resolved || !resolved.image) return;
+      const syncArtistList = (arr) => {
+        if (!Array.isArray(arr)) return;
+        const norm = cleanExactArtistName(getPrimaryArtist(item.name));
+        arr.forEach((a) => {
+          if (cleanExactArtistName(getPrimaryArtist(a.name)) === norm) {
+            a.image = resolved.image;
+            if (resolved.spotifyUrl) a.spotifyUrl = resolved.spotifyUrl;
+          }
+        });
+      };
+      const syncTrackList = (arr) => {
+        if (!Array.isArray(arr)) return;
+        const tNorm = cleanExactArtistName(item.name);
+        const aNorm = cleanExactArtistName(getPrimaryArtist(item.artist || ''));
+        arr.forEach((t) => {
+          const matchByUrl = resolved.spotifyUrl && normalizeSpotifyEntityUrl(t.spotifyUrl || '', 'track') === resolved.spotifyUrl;
+          const matchByName = cleanExactArtistName(t.name) === tNorm && (!aNorm || cleanExactArtistName(getPrimaryArtist(t.artist || '')) === aNorm);
+          if (matchByUrl || matchByName) {
+            t.image = resolved.image;
+            if (resolved.spotifyUrl) t.spotifyUrl = resolved.spotifyUrl;
+          }
+        });
+      };
+
+      if (type === 'artist') {
+        syncArtistList(appState.artists);
+        if (appState.periodBuckets) {
+          Object.values(appState.periodBuckets).forEach((b) => syncArtistList(b && b.artists));
+        }
+      } else {
+        [appState.tracks, appState.recent, appState.allHistory].forEach(syncTrackList);
+        if (appState.periodBuckets) {
+          Object.values(appState.periodBuckets).forEach((b) => syncTrackList(b && b.tracks));
+        }
+      }
+    }
+
+    function refreshAllArtworkSurfaces() {
+      // 1. Banner lagu aktif/terakhir - refresh dari cache atau fetch ulang
+      const bannerCover = document.getElementById('bannerLastSongCover');
+      const bannerTrack = appState.recent[0] || appState.tracks[0];
+      if (bannerCover && bannerTrack) {
+        const nextBannerSrc = isValidTrackCoverUrl(bannerTrack.image)
+          ? bannerTrack.image
+          : makeSpotifyPlaceholder(bannerTrack.name, false);
+        setSafeImgSrc(bannerCover, nextBannerSrc, bannerTrack.name || 'W27', false);
+      }
+
+      // 2. Grid 8 kartu (in-place update agar tidak berkedip / kosong gelap)
+      const grid = document.getElementById('artistsGrid');
+      const items = getActiveGridItems();
+      const isArtistTab = appState.activeGridTab === 'artists';
+      if (grid) {
+        const existingImgs = grid.querySelectorAll('img[data-grid-card-img]');
+        if (existingImgs.length === items.length && items.length > 0) {
+          items.forEach((item, idx) => {
+            const imgEl = existingImgs[idx];
+            if (!imgEl) return;
+            const nextSrc = isArtistTab
+              ? (isValidSpotifyArtistPhoto(item.image) ? item.image : '')
+              : (isValidTrackCoverUrl(item.image) ? item.image : '');
+            if (nextSrc) setSafeImgSrc(imgEl, nextSrc, item.name || 'W27', isArtistTab);
+          });
+        } else {
+          renderArtistsGrid();
+        }
+      }
+
+      // 3. Tabel riwayat jika terbuka - refresh dari cache
+      if (appState.historyExpanded) {
+        const body = document.getElementById('historyTableBody');
+        const rows = body ? body.querySelectorAll('img[data-history-img]') : [];
+        if (rows.length > 0) {
+          rows.forEach((imgEl) => {
+            const key = imgEl.dataset.historyKey || '';
+            const found = appState.allHistory.find((t) => getSpotifyCacheKey(t, 'track') === key);
+            if (found && isValidTrackCoverUrl(found.image)) {
+              setSafeImgSrc(imgEl, found.image, found.name || 'W27', false);
+            }
+          });
+        }
+      }
+
+      // 4. Panggung Lirik (in-place thumbnail update di sidebar + cover aktif)
+      if (appState.activePage === 'lyrics') {
+        const pool = getLyricsTrackPool();
+        const sidebarImgs = document.querySelectorAll('img[data-sidebar-cover-idx]');
+        // Update sidebar jika pool ukuran sesuai
+        if (sidebarImgs.length === pool.length && pool.length > 0) {
+          pool.forEach((t, idx) => {
+            const imgNode = sidebarImgs[idx];
+            if (imgNode && isValidTrackCoverUrl(t.image)) {
+              setSafeImgSrc(imgNode, t.image, t.name || 'W27', false);
+            }
+          });
+        } else {
+          renderLyricsSidebar();
+        }
+
+        const activeTrack = pool[appState.lyrics.selectedIndex];
+        if (activeTrack && isValidTrackCoverUrl(activeTrack.image)) {
+          const coverEl = document.getElementById('lyricsActiveCover');
+          const ambientEl = document.getElementById('lyricsAmbientBg');
+          if (coverEl) setSafeImgSrc(coverEl, activeTrack.image, activeTrack.name || 'W27', false);
+          if (ambientEl) ambientEl.style.backgroundImage = `url(${JSON.stringify(activeTrack.image)})`;
+        }
+      }
+    }
+
+    async function hydrateOEmbedImages(forceToast = false) {
+      if (forceToast) {
+        spotifyArtFailTimestamps.clear();
+        showToast('Menyegarkan foto artis & sampul album resmi Spotify...', 'info');
+      }
+
+      appState.artists.forEach((a) => {
+        const cleanArtUrl = normalizeSpotifyEntityUrl(a.spotifyUrl || '', 'artist');
+        if (cleanArtUrl) knownArtistSpotifyUrlMap.set(cleanExactArtistName(a.name), cleanArtUrl);
+      });
+
+      [...appState.tracks, ...appState.recent].forEach((t) => {
+        const cleanTrk = normalizeSpotifyEntityUrl(t.spotifyUrl || '', 'track');
+        const normArt = cleanExactArtistName(getPrimaryArtist(t.artist || ''));
+        if (cleanTrk && normArt && !artistSampleSpotifyTrackMap.has(normArt)) {
+          artistSampleSpotifyTrackMap.set(normArt, cleanTrk);
+        }
+      });
+
+      // Terapkan instan dari cache lokal terlebih dahulu
+      appState.artists.forEach((a) => {
+        const c = spotifyArtCache.get(getSpotifyCacheKey(a, 'artist'));
+        if (c && isValidSpotifyArtistPhoto(c.image)) propagateSpotifyArtworkEverywhere(a, 'artist', c);
+      });
+      [...appState.tracks, ...appState.recent].forEach((t) => {
+        const c = spotifyArtCache.get(getSpotifyCacheKey(t, 'track'));
+        if (c && isValidTrackCoverUrl(c.image)) propagateSpotifyArtworkEverywhere(t, 'track', c);
+      });
+      refreshAllArtworkSurfaces();
+
+      // Prioritas 1: Banner lagu & 8 lagu teratas agar daftar lirik / track URL terisi dulu
+      const priorityTracks = [...new Map(
+        [...appState.recent.slice(0, 8), ...appState.tracks.slice(0, 8)]
+          .map((t) => [getSpotifyCacheKey(t, 'track'), t])
+      ).values()];
+
+      await Promise.all(priorityTracks.map(async (t) => {
+        if (!forceToast && isValidTrackCoverUrl(t.image)) return;
+        const resolved = await resolveSpotifyArtwork(t, 'track');
+        if (resolved) refreshAllArtworkSurfaces();
+      }));
+
+      // Prioritas 2: Foto profil Top 8 Artis (murni foto artis, tolak cover album)
+      const priorityArtists = appState.artists.slice(0, 8);
+      await Promise.all(priorityArtists.map(async (a) => {
+        if (!forceToast && isValidSpotifyArtistPhoto(a.image)) return;
+        const resolved = await resolveSpotifyArtwork(a, 'artist');
+        if (resolved) refreshAllArtworkSurfaces();
+      }));
+
+      if (forceToast) {
+        showToast('Foto artis & sampul album Spotify selesai disegarkan.', 'success');
+      }
+    }
+
+    // ==================== 5. STATE PERSISTENCE, UI RENDERING & NAV ====================
+    function saveAppStateToStorage() {
+      if (appState.connectionMode === 'demo') return;
+      try {
+        const payload = {
+          connectionMode: appState.connectionMode,
+          profileName: appState.profileName,
+          activePeriod: appState.activePeriod,
+          artists: (appState.artists || []).slice(0, 40),
+          tracks: (appState.tracks || []).slice(0, 40),
+          recent: (appState.recent || []).slice(0, 50),
+          allHistory: (appState.allHistory || []).slice(0, 600),
+          periodBuckets: appState.periodBuckets || null,
+          stats: appState.stats,
+        };
+        safeSetStorage(STORAGE_STATE_KEY, JSON.stringify(payload));
+      } catch {}
+    }
+
+    function loadAppStateFromStorage() {
+      try {
+        const raw = safeGetStorage(STORAGE_STATE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.connectionMode || saved.connectionMode === 'demo') return;
+        appState.connectionMode = saved.connectionMode;
+        appState.profileName = saved.profileName || 'Spotify Listener';
+        appState.activePeriod = PERIOD_LABELS[saved.activePeriod] ? saved.activePeriod : 'all';
+        if (Array.isArray(saved.artists) && saved.artists.length) appState.artists = saved.artists;
+        if (Array.isArray(saved.tracks) && saved.tracks.length) appState.tracks = saved.tracks;
+        if (Array.isArray(saved.recent) && saved.recent.length) appState.recent = saved.recent;
+        if (Array.isArray(saved.allHistory) && saved.allHistory.length) appState.allHistory = saved.allHistory;
+        if (saved.periodBuckets) appState.periodBuckets = saved.periodBuckets;
+        if (saved.stats) appState.stats = saved.stats;
+      } catch {}
+    }
+
+    function updateCountdownClock() {
+      const target = new Date('2027-12-01T00:00:00+08:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHours');
+      const mEl = document.getElementById('cdMins');
+      const sEl = document.getElementById('cdSecs');
+      if (dEl) dEl.textContent = String(days).padStart(3, '0');
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    function getActiveGridItems() {
+      const p = appState.activePeriod;
+      if (appState.activeGridTab === 'recent') {
+        return (appState.recent || []).slice(0, 8);
+      }
+      if (appState.activeGridTab === 'tracks') {
+        if (p !== 'all' && appState.periodBuckets && appState.periodBuckets[p] && Array.isArray(appState.periodBuckets[p].tracks) && appState.periodBuckets[p].tracks.length) {
+          return appState.periodBuckets[p].tracks.slice(0, 8);
+        }
+        return (appState.tracks || []).slice(0, 8);
+      }
+      if (p !== 'all' && appState.periodBuckets && appState.periodBuckets[p] && Array.isArray(appState.periodBuckets[p].artists) && appState.periodBuckets[p].artists.length) {
+        return appState.periodBuckets[p].artists.slice(0, 8);
+      }
+      return (appState.artists || []).slice(0, 8);
+    }
+
+    // Menyesuaikan ukuran font judul kartu agar tidak pernah terpotong menjadi "LADY GA..."
+    function fitCardTitles() {
+      const homeEl = document.getElementById('homePage');
+      if (homeEl && homeEl.classList.contains('hidden')) return;
+      const nodes = document.querySelectorAll('.card-auto-title');
+      nodes.forEach((el) => {
+        const parent = el.parentElement;
+        if (!parent || parent.clientWidth === 0) return;
+        const maxWidth = parent.clientWidth;
+        const text = (el.textContent || '').trim();
+        const words = text.split(/\s+/).filter(Boolean);
+        let size = window.innerWidth >= 1920 ? 32 : window.innerWidth >= 640 ? 25 : 22;
+        el.style.whiteSpace = words.length <= 2 && text.length <= 15 ? 'nowrap' : 'normal';
+        el.style.fontSize = `${size}px`;
+
+        if (el.style.whiteSpace === 'nowrap') {
+          while (el.scrollWidth > maxWidth && size > 14) {
+            size -= 1;
+            el.style.fontSize = `${size}px`;
+          }
+          if (el.scrollWidth > maxWidth) {
+            el.style.whiteSpace = 'normal';
+          }
+        }
+        if (el.style.whiteSpace === 'normal') {
+          while ((el.scrollHeight > Math.max(el.clientHeight + 2, size * 2.25) || el.scrollWidth > maxWidth + 2) && size > 13) {
+            size -= 1;
+            el.style.fontSize = `${size}px`;
+          }
+        }
+      });
+    }
+
+    function renderHeroAndBanner() {
+      const playsEl = document.getElementById('statTotalPlays');
+      const minsEl = document.getElementById('statTotalMinutes');
+      const artEl = document.getElementById('statUniqueArtists');
+      const trkEl = document.getElementById('statUniqueTracks');
+      const syncEl = document.getElementById('syncCodeDisplay');
+      if (playsEl) playsEl.textContent = formatNumber(appState.stats.totalPlays);
+      if (minsEl) minsEl.textContent = formatNumber(appState.stats.totalMinutes);
+      if (artEl) artEl.textContent = formatNumber(appState.stats.uniqueArtists);
+      if (trkEl) trkEl.textContent = formatNumber(appState.stats.uniqueTracks);
+      if (syncEl) syncEl.textContent = appState.syncCode;
+
+      const statusLabel = document.getElementById('headerStatusLabel');
+      const headerDot = document.getElementById('headerDot');
+      const navSub = document.getElementById('navSubStatus');
+      const modeMap = {
+        demo: { label: 'Mode Demo', color: 'bg-amber-400', sub: 'Spotify Live Tracker' },
+        desktop: { label: 'Desktop Live', color: 'bg-limeNeon', sub: `${appState.profileName} • Live` },
+        oauth: { label: 'Spotify OAuth', color: 'bg-limeNeon', sub: `${appState.profileName} • OAuth 2.0` },
+        listenbrainz: { label: 'ListenBrainz', color: 'bg-violetGlow', sub: `${appState.profileName}` },
+        json: { label: 'Arsip JSON', color: 'bg-limeNeon', sub: `${appState.profileName}` },
+        cloud: { label: 'Cloud Sync', color: 'bg-violetGlow', sub: `Pantau ${appState.remoteWatchCode || appState.syncCode}` },
+      };
+      const cfg = modeMap[appState.connectionMode] || modeMap.demo;
+      if (statusLabel) statusLabel.textContent = cfg.label;
+      if (headerDot) headerDot.className = `relative w-2 h-2 rounded-full ${cfg.color}`;
+      if (navSub) navSub.textContent = cfg.sub;
+
+      const topTrack = appState.recent[0] || appState.tracks[0];
+      if (topTrack) {
+        const cover = document.getElementById('bannerLastSongCover');
+        const nextSrc = isValidTrackCoverUrl(topTrack.image)
+          ? topTrack.image
+          : makeSpotifyPlaceholder(topTrack.name, false);
+        if (cover) setSafeImgSrc(cover, nextSrc, topTrack.name || 'W27', false);
+        const titleEl = document.getElementById('bannerLastSongTitle');
+        const artistEl = document.getElementById('bannerLastSongArtist');
+        const liveEl = document.getElementById('bannerLiveLabel');
+        if (titleEl) titleEl.textContent = topTrack.name;
+        if (artistEl) artistEl.textContent = topTrack.artist || 'Spotify';
+        if (liveEl) {
+          liveEl.textContent = appState.desktopBridgeOnline
+            ? 'SEDANG DIPUTAR • SPOTIFY DESKTOP'
+            : 'TERAKHIR DIPUTAR';
+        }
+      }
+    }
+
+    function renderArtistsGrid() {
+      const grid = document.getElementById('artistsGrid');
+      if (!grid) return;
+
+      const titleEl = document.getElementById('gridSectionTitle');
+      const isArtistTab = appState.activeGridTab === 'artists';
+      if (titleEl) {
+        if (appState.activeGridTab === 'artists') titleEl.textContent = 'TOP 8 ARTIS 2027';
+        else if (appState.activeGridTab === 'tracks') titleEl.textContent = 'TOP LAGU 2027';
+        else titleEl.textContent = 'BARU SAJA DIPUTAR';
+      }
+
+      const items = getActiveGridItems();
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-3xl bg-white border border-black/10 p-10 text-center text-sm font-bold text-neutral-500">Belum ada data pada kategori ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((item, idx) => {
+        const rankStr = String(idx + 1).padStart(2, '0');
+        const accentText = idx % 2 === 0 ? 'text-violetGlow' : 'text-limeNeon';
+        const accentBar = idx % 2 === 0 ? 'bg-violetGlow' : 'bg-limeNeon';
+        const rawSrc = isArtistTab
+          ? (isValidSpotifyArtistPhoto(item.image) ? item.image : '')
+          : (isValidTrackCoverUrl(item.image) ? item.image : '');
+        const imgSrc = rawSrc || makeSpotifyPlaceholder(item.name, isArtistTab);
+        const safeName = escapeHtml(item.name);
+        const safeSubtitle = escapeHtml(item.subtitle || (item.artist ? `${item.artist}` : 'Spotify'));
+        return `
+          <div
+            role="button"
+            tabindex="0"
+            onclick="handleTrackCardClick(${idx})"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleTrackCardClick(${idx});}"
+            class="folder-notch-wrapper group cursor-pointer focus:outline-none"
+          >
+            <article class="folder-notch-card relative aspect-[3/4] w-full overflow-hidden border border-black/15">
+              <img
+                data-grid-card-img="${idx}"
+                src="${imgSrc}"
+                alt="${safeName}"
+                data-fallback-label="${safeName}"
+                data-is-artist="${isArtistTab ? '1' : '0'}"
+                referrerpolicy="no-referrer"
+                onerror="handleBrokenSpotifyImg(this)"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 bg-stageDeep"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent pointer-events-none"></div>
+
+              <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-extrabold uppercase tracking-widest text-limeNeon">
+                SPOTIFY
+              </span>
+
+              <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 flex items-end justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="w-8 h-1 rounded-full ${accentBar} mb-2"></div>
+                  <h3 class="card-auto-title font-display uppercase text-white tracking-tight">${safeName}</h3>
+                  <p class="text-[11px] sm:text-xs text-neutral-300 font-semibold truncate mt-1">${safeSubtitle}</p>
+                </div>
+                <div class="font-display text-4xl sm:text-5xl 3xl:text-6xl leading-none ${accentText} shrink-0 tracking-tighter select-none">
+                  ${rankStr}
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(fitCardTitles);
+    }
+
+    function handleTrackCardClick(idx) {
+      const items = getActiveGridItems();
+      const item = items[idx];
+      if (!item) return;
+
+      if (appState.activeGridTab === 'artists') {
+        const artistNorm = cleanExactArtistName(getPrimaryArtist(item.name));
+        const pool = getLyricsTrackPool();
+        const foundIdx = pool.findIndex((t) => cleanExactArtistName(getPrimaryArtist(t.artist || '')) === artistNorm);
+        if (foundIdx >= 0) {
+          switchPage('lyrics');
+          selectLyricsTrack(foundIdx, true);
+          return;
+        }
+        const spUrl = normalizeSpotifyEntityUrl(item.spotifyUrl || knownArtistSpotifyUrlMap.get(artistNorm) || '', 'artist');
+        if (spUrl) {
+          window.open(spUrl, '_blank', 'noopener,noreferrer');
+          showToast(`Membuka profil Spotify ${item.name}.`, 'info');
+        } else {
+          showToast(`Belum ada lagu milik ${item.name} di antrian lirik.`, 'info');
+        }
+        return;
+      }
+
+      const pool = getLyricsTrackPool();
+      const targetKey = getSpotifyCacheKey(item, 'track');
+      const poolIdx = pool.findIndex((t) => getSpotifyCacheKey(t, 'track') === targetKey);
+      switchPage('lyrics');
+      selectLyricsTrack(poolIdx >= 0 ? poolIdx : 0, true);
+    }
+
+    function toggleHistoryTable() {
+      appState.historyExpanded = !appState.historyExpanded;
+      const sec = document.getElementById('historyTableSection');
+      const label = document.getElementById('toggleHistoryLabel');
+      const chevron = document.getElementById('toggleHistoryChevron');
+      if (sec) sec.classList.toggle('hidden', !appState.historyExpanded);
+      if (label) {
+        label.textContent = appState.historyExpanded
+          ? 'Tutup Daftar Riwayat Lengkap'
+          : 'Lihat Daftar Riwayat Lengkap';
+      }
+      if (chevron) chevron.classList.toggle('rotate-180', appState.historyExpanded);
+      if (appState.historyExpanded) renderHistoryTable();
+    }
+
+    function renderHistoryTable() {
+      const body = document.getElementById('historyTableBody');
+      const caption = document.getElementById('historyCountCaption');
+      const qEl = document.getElementById('historySearchInput');
+      if (!body) return;
+
+      const q = (qEl ? qEl.value : '').trim().toLowerCase();
+      const list = (appState.allHistory || []).filter((t) => {
+        if (!q) return true;
+        return String(t.name || '').toLowerCase().includes(q) || String(t.artist || '').toLowerCase().includes(q);
+      });
+
+      if (caption) caption.textContent = `Menampilkan ${formatNumber(list.length)} rekaman lagu`;
+
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="5" class="py-8 px-6 text-center text-neutral-500 font-semibold">Tidak ada lagu yang cocok dengan pencarian.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.slice(0, 250).map((t, idx) => {
+        const key = getSpotifyCacheKey(t, 'track');
+        const imgSrc = isValidTrackCoverUrl(t.image) ? t.image : makeSpotifyPlaceholder(t.name, false);
+        const timeInfo = t.plays > 1
+          ? `${formatNumber(t.plays)}× diputar`
+          : formatRelativeTime(t.playedAt);
+        return `
+          <tr class="hover:bg-neutral-50 transition-colors">
+            <td class="py-3 px-3 sm:px-6 font-mono font-bold text-neutral-400">${String(idx + 1).padStart(2, '0')}</td>
+            <td class="py-3 px-3 sm:px-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  data-history-img="1"
+                  data-history-key="${escapeHtml(key)}"
+                  src="${imgSrc}"
+                  alt="${escapeHtml(t.name)}"
+                  data-fallback-label="${escapeHtml(t.name)}"
+                  data-is-artist="0"
+                  referrerpolicy="no-referrer"
+                  onerror="handleBrokenSpotifyImg(this)"
+                  class="w-10 h-10 rounded-xl object-cover shrink-0 border border-black/10 bg-stageDeep"
+                />
+                <div class="min-w-0">
+                  <div class="font-bold text-inkBlack truncate max-w-[180px] sm:max-w-[260px]">${escapeHtml(t.name)}</div>
+                  <div class="text-[11px] text-neutral-500 truncate max-w-[180px] sm:max-w-[260px]">${escapeHtml(t.artist)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3 sm:px-4 hidden md:table-cell text-neutral-500 truncate max-w-[180px]">${escapeHtml(t.album || t.source || 'Spotify')}</td>
+            <td class="py-3 px-3 sm:px-4 text-neutral-600 font-semibold whitespace-nowrap">${escapeHtml(timeInfo)}</td>
+            <td class="py-3 px-3 sm:px-6 text-right">
+              <button
+                type="button"
+                onclick="openHistoryTrackInLyrics(${idx})"
+                class="px-3 py-1.5 rounded-lg bg-black hover:bg-neutral-800 text-limeNeon text-[11px] font-extrabold uppercase tracking-wider transition-all"
+              >
+                Lirik
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openHistoryTrackInLyrics(filteredIdx) {
+      const qEl = document.getElementById('historySearchInput');
+      const q = (qEl ? qEl.value : '').trim().toLowerCase();
+      const list = (appState.allHistory || []).filter((t) => {
+        if (!q) return true;
+        return String(t.name || '').toLowerCase().includes(q) || String(t.artist || '').toLowerCase().includes(q);
+      });
+      const target = list[filteredIdx];
+      if (!target) return;
+      const pool = getLyricsTrackPool();
+      const targetKey = getSpotifyCacheKey(target, 'track');
+      let pIdx = pool.findIndex((x) => getSpotifyCacheKey(x, 'track') === targetKey);
+      if (pIdx < 0) {
+        appState.recent.unshift(target);
+        pIdx = 0;
+      }
+      switchPage('lyrics');
+      selectLyricsTrack(pIdx, true);
+    }
+
+    function exportCurrentHistoryJson() {
+      const payload = (appState.allHistory || []).map((t) => ({
+        name: t.name,
+        artist: t.artist,
+        album: t.album || '',
+        playedAt: t.playedAt || Date.now(),
+        durationSec: t.durationSec || 200,
+        spotifyUrl: t.spotifyUrl || '',
+        source: t.source || 'Wrapped2027',
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wrapped2027_history_${appState.syncCode}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Riwayat JSON berhasil diekspor.', 'success');
+    }
+
+    function toggleMobileDrawer(forceState) {
+      const drawer = document.getElementById('mobileDrawer');
+      if (!drawer) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldShow);
+    }
+
+    function switchPage(page) {
+      const next = page === 'lyrics' ? 'lyrics' : 'home';
+      appState.activePage = next;
+      const homeEl = document.getElementById('homePage');
+      const lyricsEl = document.getElementById('lyricsPage');
+      const btnHome = document.getElementById('navBtnHome');
+      const btnLyrics = document.getElementById('navBtnLyrics');
+
+      if (next === 'lyrics') {
+        homeEl?.classList.add('hidden');
+        lyricsEl?.classList.remove('hidden');
+        if (btnHome) btnHome.className = 'px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl text-xs 3xl:text-base font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-white transition-all';
+        if (btnLyrics) btnLyrics.className = 'px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl text-xs 3xl:text-base font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all flex items-center gap-1.5';
+        renderLyricsSidebar();
+        if (appState.lyrics.lines.length === 0) {
+          selectLyricsTrack(appState.lyrics.selectedIndex || 0, false);
+        }
+      } else {
+        if (appState.lyrics.isFullscreen) exitLyricsFullscreen();
+        if (!appState.desktopBridgeOnline) stopLyricsTicker();
+        lyricsEl?.classList.add('hidden');
+        homeEl?.classList.remove('hidden');
+        if (btnHome) btnHome.className = 'px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl text-xs 3xl:text-base font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all';
+        if (btnLyrics) btnLyrics.className = 'px-4 py-2 3xl:px-6 3xl:py-3 rounded-xl text-xs 3xl:text-base font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-white transition-all flex items-center gap-1.5';
+        requestAnimationFrame(fitCardTitles);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSyncPanel() {
+      if (appState.activePage !== 'home') switchPage('home');
+      setTimeout(() => {
+        document.getElementById('syncUnifiedPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function switchGridTab(tab) {
+      appState.activeGridTab = tab;
+      const buttons = {
+        artists: document.getElementById('tabBtnArtists'),
+        tracks: document.getElementById('tabBtnTracks'),
+        recent: document.getElementById('tabBtnRecent'),
+      };
+      Object.entries(buttons).forEach(([k, btn]) => {
+        if (!btn) return;
+        btn.className = k === tab
+          ? 'px-3 sm:px-4 py-2 3xl:px-5 3xl:py-2.5 rounded-xl text-[11px] sm:text-xs 3xl:text-sm font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all'
+          : 'px-3 sm:px-4 py-2 3xl:px-5 3xl:py-2.5 rounded-xl text-[11px] sm:text-xs 3xl:text-sm font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-neutral-100 transition-all';
+      });
+      renderArtistsGrid();
+    }
+
+    // Custom Period Dropdown
+    function updatePeriodDropdownUI(period) {
+      const safePeriod = PERIOD_LABELS[period] ? period : 'all';
+      const labelEl = document.getElementById('periodDropdownLabel');
+      if (labelEl) labelEl.textContent = PERIOD_LABELS[safePeriod];
+
+      document.querySelectorAll('[data-period-option]').forEach((optBtn) => {
+        const isActive = optBtn.getAttribute('data-period-option') === safePeriod;
+        optBtn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        optBtn.className = isActive
+          ? 'w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-left text-xs 3xl:text-sm font-extrabold uppercase tracking-wider bg-limeNeon text-black transition-all mt-1 first:mt-0'
+          : 'w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-left text-xs 3xl:text-sm font-extrabold uppercase tracking-wider text-neutral-200 hover:bg-white/10 transition-all mt-1 first:mt-0';
+        const sub = optBtn.querySelector('.period-sub');
+        const check = optBtn.querySelector('.period-check');
+        if (sub) sub.className = `period-sub text-[10px] font-semibold normal-case tracking-normal ${isActive ? 'text-black/70' : 'text-neutral-400'}`;
+        if (check) check.classList.toggle('hidden', !isActive);
+      });
+    }
+
+    function togglePeriodDropdown(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('periodDropdownMenu');
+      const btn = document.getElementById('periodDropdownBtn');
+      const chev = document.getElementById('periodDropdownChevron');
+      if (!menu) return;
+      const open = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !open);
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (chev) chev.classList.toggle('rotate-180', open);
+    }
+
+    function closePeriodDropdown() {
+      const menu = document.getElementById('periodDropdownMenu');
+      const btn = document.getElementById('periodDropdownBtn');
+      const chev = document.getElementById('periodDropdownChevron');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (chev) chev.classList.remove('rotate-180');
+    }
+
+    function selectPeriodOption(period) {
+      appState.activePeriod = PERIOD_LABELS[period] ? period : 'all';
+      updatePeriodDropdownUI(appState.activePeriod);
+      closePeriodDropdown();
+      saveAppStateToStorage();
+      renderArtistsGrid();
+      hydrateOEmbedImages(false);
+    }
+
+    function switchDeviceSyncTab(device) {
+      const isDesktop = device !== 'mobile';
+      const tabD = document.getElementById('deviceTabDesktop');
+      const tabM = document.getElementById('deviceTabMobile');
+      const panD = document.getElementById('syncPanelDesktop');
+      const panM = document.getElementById('syncPanelMobile');
+
+      if (panD) panD.classList.toggle('hidden', !isDesktop);
+      if (panM) panM.classList.toggle('hidden', isDesktop);
+      if (tabD) {
+        tabD.className = isDesktop
+          ? 'px-3.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all'
+          : 'px-3.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-white transition-all';
+      }
+      if (tabM) {
+        tabM.className = !isDesktop
+          ? 'px-3.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider bg-black text-limeNeon transition-all'
+          : 'px-3.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-neutral-700 hover:bg-white transition-all';
+      }
+    }
+
+    // ==================== 6. PANGGUNG LIRIK & LAYAR PENUH DESKTOP ====================
+    function getLyricsTrackPool() {
+      const merged = [];
+      const seen = new Set();
+      [...(appState.recent || []), ...(appState.tracks || [])].forEach((t) => {
+        if (!t || !t.name) return;
+        const k = getSpotifyCacheKey(t, 'track');
+        if (!seen.has(k)) {
+          seen.add(k);
+          merged.push(t);
+        }
+      });
+      return merged;
+    }
+
+    function toggleMobileLyricsList() {
+      const wrap = document.getElementById('lyricsSidebarWrapper');
+      const arrow = document.getElementById('mobileTracklistArrow');
+      if (!wrap) return;
+      const isHidden = wrap.classList.contains('hidden');
+      wrap.classList.toggle('hidden', !isHidden);
+      wrap.classList.toggle('flex', isHidden);
+      if (arrow) arrow.textContent = isHidden ? '▴' : '▾';
+    }
+
+    function renderLyricsSidebar() {
+      const listEl = document.getElementById('lyricsSidebarList');
+      const countEl = document.getElementById('lyricsPoolCount');
+      const pool = getLyricsTrackPool();
+      if (countEl) countEl.textContent = String(pool.length);
+      if (!listEl) return;
+
+      listEl.innerHTML = pool.map((t, idx) => {
+        const active = idx === appState.lyrics.selectedIndex;
+        const src = isValidTrackCoverUrl(t.image) ? t.image : makeSpotifyPlaceholder(t.name, false);
+        return `
+          <button
+            type="button"
+            onclick="selectLyricsTrack(${idx}, true)"
+            class="w-full flex items-center gap-3 p-2 rounded-2xl border text-left transition-all ${active ? 'bg-limeNeon/15 border-limeNeon/60 text-white' : 'bg-white/5 border-white/5 text-neutral-300 hover:bg-white/10'}"
+          >
+            <img
+              data-sidebar-cover-idx="${idx}"
+              src="${src}"
+              alt="${escapeHtml(t.name)}"
+              data-fallback-label="${escapeHtml(t.name)}"
+              data-is-artist="0"
+              referrerpolicy="no-referrer"
+              onerror="handleBrokenSpotifyImg(this)"
+              class="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/10 bg-stageDeep"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold truncate ${active ? 'text-limeNeon' : 'text-white'}">${escapeHtml(t.name)}</div>
+              <div class="text-[11px] text-neutral-400 truncate">${escapeHtml(t.artist)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openTrackInLyrics(idx) {
+      switchPage('lyrics');
+      selectLyricsTrack(idx, true);
+    }
+
+    function parseLrcText(lrcRaw) {
+      const lines = [];
+      const rows = String(lrcRaw || '').split(/\r?\n/);
+      rows.forEach((row) => {
+        const match = row.match(/^\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]\s*(.*)$/);
+        if (!match) return;
+        const mins = Number(match[1]);
+        const secs = Number(match[2]);
+        const fracRaw = match[3] || '0';
+        const frac = Number(fracRaw) / Math.pow(10, fracRaw.length);
+        const text = (match[4] || '').trim();
+        if (text) lines.push({ time: mins * 60 + secs + frac, text });
+      });
+      return lines.sort((a, b) => a.time - b.time);
+    }
+
+    async function fetchLrclibLyrics(track) {
+      const key = getSpotifyCacheKey(track, 'track');
+      if (lyricsCacheMap.has(key)) return lyricsCacheMap.get(key);
+
+      const primaryArtist = getPrimaryArtist(track.artist || '');
+      const getUrl = `https://lrclib.net/api/get?track_name=${encodeURIComponent(track.name)}&artist_name=${encodeURIComponent(primaryArtist)}`;
+      try {
+        const res = await fetchWithShortTimeout(getUrl, 5500);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.syncedLyrics) {
+            const parsed = { synced: true, lines: parseLrcText(data.syncedLyrics), duration: Number(data.duration) || track.durationSec || 210 };
+            if (parsed.lines.length > 0) {
+              lyricsCacheMap.set(key, parsed);
+              return parsed;
+            }
+          }
+          if (data && data.plainLyrics) {
+            const dur = Number(data.duration) || track.durationSec || 210;
+            const plainRows = data.plainLyrics.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+            const step = dur / Math.max(1, plainRows.length);
+            const parsed = { synced: false, lines: plainRows.map((text, i) => ({ time: i * step, text })), duration: dur };
+            lyricsCacheMap.set(key, parsed);
+            return parsed;
+          }
+        }
+      } catch {}
+
+      try {
+        const sUrl = `https://lrclib.net/api/search?q=${encodeURIComponent(`${track.name} ${primaryArtist}`)}`;
+        const res = await fetchWithShortTimeout(sUrl, 5500);
+        if (res.ok) {
+          const arr = await res.json();
+          const hit = Array.isArray(arr) ? arr.find((x) => x.syncedLyrics) || arr[0] : null;
+          if (hit && hit.syncedLyrics) {
+            const parsed = { synced: true, lines: parseLrcText(hit.syncedLyrics), duration: Number(hit.duration) || track.durationSec || 210 };
+            if (parsed.lines.length > 0) {
+              lyricsCacheMap.set(key, parsed);
+              return parsed;
+            }
+          }
+          if (hit && hit.plainLyrics) {
+            const dur = Number(hit.duration) || track.durationSec || 210;
+            const plainRows = hit.plainLyrics.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+            const step = dur / Math.max(1, plainRows.length);
+            const parsed = { synced: false, lines: plainRows.map((text, i) => ({ time: i * step, text })), duration: dur };
+            lyricsCacheMap.set(key, parsed);
+            return parsed;
+          }
+        }
+      } catch {}
+
+      return {
+        synced: false,
+        duration: Number(track.durationSec) || 210,
+        lines: [
+          { time: 0, text: `${track.name} — ${track.artist}` },
+          { time: 8, text: 'Lirik tersinkron belum tersedia untuk versi lagu ini.' },
+          { time: 18, text: 'Anda tetap dapat memutar lagu dari Spotify & mencoba lagu lain di daftar samping.' },
+        ],
+      };
+    }
+
+    function renderLyricsLines() {
+      const container = document.getElementById('lyricsLinesContainer');
+      if (!container) return;
+      const sizeClass = LYRIC_FONT_SIZES[appState.lyrics.fontSizeLevel] || LYRIC_FONT_SIZES[1];
+      container.innerHTML = appState.lyrics.lines.map((line, i) => `
+        <button
+          type="button"
+          data-lyric-idx="${i}"
+          onclick="jumpToLyricLine(${i})"
+          class="lyric-line block w-full text-center font-display ${sizeClass} leading-snug text-white/35 hover:text-white/80 cursor-pointer px-2"
+        >
+          ${escapeHtml(line.text)}
+        </button>
+      `).join('');
+    }
+
+    async function selectLyricsTrack(idx, autoPlay = false) {
+      const pool = getLyricsTrackPool();
+      if (pool.length === 0) return;
+      stopLyricsTicker();
+      const safeIdx = ((idx % pool.length) + pool.length) % pool.length;
+      appState.lyrics.selectedIndex = safeIdx;
+      const track = pool[safeIdx];
+      const key = getSpotifyCacheKey(track, 'track');
+      appState.lyrics.trackKey = key;
+
+      if (window.innerWidth < 1024) {
+        const wrap = document.getElementById('lyricsSidebarWrapper');
+        const arrow = document.getElementById('mobileTracklistArrow');
+        if (wrap && !wrap.classList.contains('hidden')) {
+          wrap.classList.add('hidden');
+          wrap.classList.remove('flex');
+          if (arrow) arrow.textContent = '▾';
+        }
+      }
+
+      renderLyricsSidebar();
+
+      const coverEl = document.getElementById('lyricsActiveCover');
+      const ambientEl = document.getElementById('lyricsAmbientBg');
+      const coverSrc = isValidTrackCoverUrl(track.image) ? track.image : makeSpotifyPlaceholder(track.name, false);
+      if (coverEl) setSafeImgSrc(coverEl, coverSrc, track.name || 'W27', false);
+      if (ambientEl) {
+        ambientEl.style.backgroundImage = isValidTrackCoverUrl(track.image) ? `url(${JSON.stringify(track.image)})` : 'none';
+      }
+
+      document.getElementById('lyricsActiveTitle').textContent = track.name;
+      document.getElementById('lyricsActiveArtist').textContent = track.artist || 'Spotify';
+      document.getElementById('lyricsLinesContainer').innerHTML = `<div class="text-neutral-400 text-sm font-medium py-12">Mengambil lirik tersinkron untuk ${escapeHtml(track.name)}...</div>`;
+
+      appState.lyrics.currentTime = 0;
+      appState.lyrics.duration = Number(track.durationSec) || 210;
+      appState.lyrics.activeLineIdx = -1;
+      appState.lyrics.offset = 0;
+      document.getElementById('lyricsOffsetVal').textContent = '0.0s';
+
+      if (!isValidTrackCoverUrl(track.image)) {
+        resolveSpotifyArtwork(track, 'track').then((res) => { if (res) refreshAllArtworkSurfaces(); });
+      }
+
+      const fetched = await fetchLrclibLyrics(track);
+      if (appState.lyrics.trackKey !== key) return;
+      appState.lyrics.lines = fetched.lines;
+      appState.lyrics.isSynced = fetched.synced;
+      appState.lyrics.duration = fetched.duration || appState.lyrics.duration;
+
+      const rangeEl = document.getElementById('lyricsProgressRange');
+      if (rangeEl) rangeEl.max = String(appState.lyrics.duration);
+      document.getElementById('lyricsDurTime').textContent = formatClock(appState.lyrics.duration);
+
+      renderLyricsLines();
+      updateLyricsActiveFrame();
+      if (autoPlay) {
+        appState.lyrics.isPlaying = true;
+        startLyricsTicker();
+      } else {
+        appState.lyrics.isPlaying = false;
+        const txt = document.getElementById('lyricsPlayPauseText');
+        if (txt) txt.textContent = 'Putar';
+      }
+    }
+
+    function startLyricsTicker() {
+      stopLyricsTicker();
+      appState.lyrics.isPlaying = true;
+      const txt = document.getElementById('lyricsPlayPauseText');
+      if (txt) txt.textContent = 'Jeda';
+      let lastTick = performance.now();
+      appState.lyrics.tickerTimer = setInterval(() => {
+        if (!appState.lyrics.isPlaying) return;
+        const now = performance.now();
+        const dt = (now - lastTick) / 1000;
+        lastTick = now;
+        appState.lyrics.currentTime += dt * (Number(appState.lyrics.speed) || 1);
+        if (appState.lyrics.currentTime >= appState.lyrics.duration) {
+          appState.lyrics.currentTime = appState.lyrics.duration;
+          stopLyricsTicker();
+        }
+        updateLyricsActiveFrame();
+      }, 150);
+    }
+
+    function stopLyricsTicker() {
+      if (appState.lyrics.tickerTimer) {
+        clearInterval(appState.lyrics.tickerTimer);
+        appState.lyrics.tickerTimer = null;
+      }
+      appState.lyrics.isPlaying = false;
+      const txt = document.getElementById('lyricsPlayPauseText');
+      if (txt) txt.textContent = 'Putar';
+    }
+
+    function updateLyricsActiveFrame() {
+      const st = appState.lyrics;
+      const tCur = Math.max(0, st.currentTime);
+      const tAdj = tCur + (Number(st.offset) || 0);
+
+      const curEl = document.getElementById('lyricsCurTime');
+      const durEl = document.getElementById('lyricsDurTime');
+      const badgeEl = document.getElementById('lyricsTimeBadge');
+      const rangeEl = document.getElementById('lyricsProgressRange');
+      if (curEl) curEl.textContent = formatClock(tCur);
+      if (durEl) durEl.textContent = formatClock(st.duration);
+      if (badgeEl) badgeEl.textContent = `${formatClock(tCur)} / ${formatClock(st.duration)}`;
+      if (rangeEl) rangeEl.value = String(tCur);
+
+      let activeIdx = -1;
+      for (let i = 0; i < st.lines.length; i++) {
+        if (st.lines[i].time <= tAdj) activeIdx = i;
+        else break;
+      }
+
+      if (activeIdx !== st.activeLineIdx) {
+        st.activeLineIdx = activeIdx;
+        const styleClass = st.style === 'classic'
+          ? 'active-classic'
+          : st.style === 'minimal'
+            ? 'active-minimal'
+            : 'active-neon';
+
+        const container = document.getElementById('lyricsLinesContainer');
+        const nodes = container ? container.querySelectorAll('[data-lyric-idx]') : [];
+        nodes.forEach((node, i) => {
+          node.classList.remove('active-neon', 'active-classic', 'active-minimal');
+          if (i === activeIdx) {
+            node.classList.add(styleClass);
+            if (container) {
+              const targetTop = node.offsetTop - container.offsetTop - (container.clientHeight / 2) + (node.clientHeight / 2);
+              container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+            }
+          }
+        });
+      }
+    }
+
+    function jumpToLyricLine(idx) {
+      const line = appState.lyrics.lines[idx];
+      if (!line) return;
+      appState.lyrics.currentTime = Math.max(0, line.time - (Number(appState.lyrics.offset) || 0));
+      appState.lyrics.activeLineIdx = -1;
+      updateLyricsActiveFrame();
+    }
+
+    function seekLyricsProgress(val) {
+      appState.lyrics.currentTime = Math.max(0, Math.min(appState.lyrics.duration, Number(val) || 0));
+      appState.lyrics.activeLineIdx = -1;
+      updateLyricsActiveFrame();
+    }
+
+    function toggleLyricsPlayback() {
+      if (appState.lyrics.isPlaying) {
+        stopLyricsTicker();
+      } else {
+        if (appState.lyrics.currentTime >= appState.lyrics.duration) {
+          appState.lyrics.currentTime = 0;
+        }
+        startLyricsTicker();
+      }
+    }
+
+    function prevLyricTrack() {
+      selectLyricsTrack(appState.lyrics.selectedIndex - 1, true);
+    }
+
+    function nextLyricTrack() {
+      selectLyricsTrack(appState.lyrics.selectedIndex + 1, true);
+    }
+
+    function adjustLyricsOffset(delta) {
+      appState.lyrics.offset = Math.round(((Number(appState.lyrics.offset) || 0) + Number(delta)) * 10) / 10;
+      const el = document.getElementById('lyricsOffsetVal');
+      if (el) el.textContent = `${appState.lyrics.offset > 0 ? '+' : ''}${appState.lyrics.offset.toFixed(1)}s`;
+      appState.lyrics.activeLineIdx = -1;
+      updateLyricsActiveFrame();
+    }
+
+    function resetLyricsOffset() {
+      appState.lyrics.offset = 0;
+      const el = document.getElementById('lyricsOffsetVal');
+      if (el) el.textContent = '0.0s';
+      appState.lyrics.activeLineIdx = -1;
+      updateLyricsActiveFrame();
+    }
+
+    function setLyricsSpeed(val) {
+      appState.lyrics.speed = Number(val) || 1;
+    }
+
+    function cycleLyricsStyle() {
+      const idx = LYRIC_STYLES.findIndex((s) => s.key === appState.lyrics.style);
+      const next = LYRIC_STYLES[(idx + 1) % LYRIC_STYLES.length];
+      appState.lyrics.style = next.key;
+      const btn = document.getElementById('lyricsStyleBtn');
+      if (btn) btn.textContent = `Gaya: ${next.label}`;
+      appState.lyrics.activeLineIdx = -1;
+      updateLyricsActiveFrame();
+    }
+
+    function toggleLyricsFontSize() {
+      appState.lyrics.fontSizeLevel = (appState.lyrics.fontSizeLevel + 1) % LYRIC_FONT_SIZES.length;
+      renderLyricsLines();
+      appState.lyrics.activeLineIdx = -1;
+      updateLyricsActiveFrame();
+    }
+
+    function syncFullscreenUiState(isFs) {
+      appState.lyrics.isFullscreen = isFs;
+      const page = document.getElementById('lyricsPage');
+      const label = document.getElementById('lyricsFullscreenLabel');
+      const hint = document.getElementById('fullscreenEscHint');
+      if (page) page.classList.toggle('is-fullscreen-stage', isFs);
+      if (label) label.textContent = isFs ? 'Keluar (ESC)' : 'Layar Penuh';
+
+      if (appState.lyrics.escHintTimer) {
+        clearTimeout(appState.lyrics.escHintTimer);
+        appState.lyrics.escHintTimer = null;
+      }
+
+      if (hint) {
+        if (isFs) {
+          hint.classList.remove('hidden', 'opacity-0');
+          appState.lyrics.escHintTimer = setTimeout(() => {
+            hint.classList.add('opacity-0');
+            setTimeout(() => hint.classList.add('hidden'), 520);
+          }, 3500);
+        } else {
+          hint.classList.add('hidden', 'opacity-0');
+        }
+      }
+    }
+
+    async function toggleLyricsFullscreen() {
+      const page = document.getElementById('lyricsPage');
+      if (!page) return;
+      const isNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+
+      if (appState.lyrics.isFullscreen || isNativeFs) {
+        await exitLyricsFullscreen();
+        return;
+      }
+
+      let enteredNative = false;
+      try {
+        if (document.fullscreenEnabled && page.requestFullscreen) {
+          await page.requestFullscreen();
+          enteredNative = true;
+        } else if (page.webkitRequestFullscreen) {
+          await page.webkitRequestFullscreen();
+          enteredNative = true;
+        }
+      } catch {
+        enteredNative = false;
+      }
+      syncFullscreenUiState(true);
+      if (!enteredNative) {
+        showToast('Mode Layar Penuh Panggung aktif. Tekan ESC untuk kembali.', 'info');
+      }
+    }
+
+    async function exitLyricsFullscreen() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          await document.webkitExitFullscreen();
+        }
+      } catch {}
+      syncFullscreenUiState(false);
+    }
+
+    // ==================== 7. CONNECT MODAL, JSON, LISTENBRAINZ & OAUTH PKCE ====================
+    function openConnectModal(tab = 'live') {
+      const modal = document.getElementById('connectModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      switchConnectModalTab(tab);
+      const uriEl = document.getElementById('oauthRedirectUriDisplay');
+      if (uriEl) uriEl.textContent = window.location.origin + window.location.pathname;
+      const cidEl = document.getElementById('spotifyClientIdInput');
+      if (cidEl && !cidEl.value) cidEl.value = safeGetStorage('wrapped2027_spotify_client_id') || '';
+    }
+
+    function closeConnectModal() {
+      document.getElementById('connectModal')?.classList.add('hidden');
+    }
+
+    function switchConnectModalTab(tab) {
+      const isLive = tab !== 'oauth';
+      document.getElementById('modalPanelLive')?.classList.toggle('hidden', !isLive);
+      document.getElementById('modalPanelOAuth')?.classList.toggle('hidden', isLive);
+      const btnL = document.getElementById('modalTabLive');
+      const btnO = document.getElementById('modalTabOAuth');
+      if (btnL) {
+        btnL.className = isLive
+          ? 'py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-limeNeon text-black transition-all'
+          : 'py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-neutral-300 hover:bg-white/10 transition-all';
+      }
+      if (btnO) {
+        btnO.className = !isLive
+          ? 'py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-limeNeon text-black transition-all'
+          : 'py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-neutral-300 hover:bg-white/10 transition-all';
+      }
+    }
+
+    function triggerJsonFileUpload() {
+      const inp = document.getElementById('jsonImportFileInput');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    async function handleJsonFilesImport(event) {
+      const files = [...(event?.target?.files || [])];
+      if (files.length === 0) return;
+      const collected = [];
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed)) collected.push(...parsed);
+        } catch (err) {
+          showToast(`File ${file.name} gagal dibaca: ${err.message}`, 'error');
+        }
+      }
+      if (collected.length === 0) {
+        showToast('Tidak ditemukan array riwayat JSON Spotify yang valid.', 'error');
+        return;
+      }
+      recomputeFromFullHistory(collected, `Arsip (${files.length} File)`, 'json', false);
+      closeConnectModal();
+      showToast(`Berhasil mengimpor ${formatNumber(collected.length)} catatan riwayat lagu!`, 'success');
+    }
+
+    function aggregateRecordsSlice(records) {
+      const artistMap = new Map();
+      const trackMap = new Map();
+      let totalMs = 0;
+      let validPlays = 0;
+
+      records.forEach((rec) => {
+        const trackName = String(rec.name || rec.master_metadata_track_name || rec.trackName || '').trim();
+        const artistName = String(rec.artist || rec.master_metadata_album_artist_name || rec.artistName || '').trim();
+        if (!trackName || !artistName) return;
+
+        const hasExplicitMs = rec.msPlayed != null || rec.ms_played != null;
+        const ms = hasExplicitMs
+          ? Number(rec.msPlayed ?? rec.ms_played)
+          : (rec.durationSec ? Number(rec.durationSec) * 1000 : 195000);
+        if (hasExplicitMs && ms < 12000) return;
+
+        const playInc = Math.max(1, Number(rec.plays || 1));
+        validPlays += playInc;
+        totalMs += Math.max(0, ms);
+
+        const primaryArtist = getPrimaryArtist(artistName);
+        const aKey = cleanExactArtistName(primaryArtist);
+        if (!artistMap.has(aKey)) {
+          artistMap.set(aKey, {
+            name: primaryArtist,
+            plays: 0,
+            ms: 0,
+            spotifyUrl: normalizeSpotifyEntityUrl(rec.artistSpotifyUrl || '', 'artist'),
+            image: isValidSpotifyArtistPhoto(rec.artistImage) ? rec.artistImage : '',
+          });
+        }
+        const aObj = artistMap.get(aKey);
+        aObj.plays += playInc;
+        aObj.ms += Math.max(0, ms);
+        if (!aObj.image && isValidSpotifyArtistPhoto(rec.artistImage)) aObj.image = rec.artistImage;
+
+        const tKey = `${cleanExactArtistName(trackName)}||${aKey}`;
+        const tsVal = parseFlexibleTimestamp(rec.playedAt ?? rec.ts ?? rec.endTime) || Date.now();
+        const spTrackUrl = normalizeSpotifyEntityUrl(rec.spotifyUrl || rec.spotify_track_uri || '', 'track');
+        if (!trackMap.has(tKey)) {
+          trackMap.set(tKey, {
+            name: trackName,
+            artist: artistName,
+            album: rec.album || rec.master_metadata_album_album_name || '',
+            plays: 0,
+            durationSec: Math.max(60, Math.round((ms || 195000) / 1000)),
+            playedAt: tsVal,
+            spotifyUrl: spTrackUrl,
+            image: isValidTrackCoverUrl(rec.image) ? rec.image : '',
+            source: rec.source || 'Spotify',
+          });
+        }
+        const tObj = trackMap.get(tKey);
+        tObj.plays += playInc;
+        if (tsVal > tObj.playedAt) tObj.playedAt = tsVal;
+        if (!tObj.spotifyUrl && spTrackUrl) tObj.spotifyUrl = spTrackUrl;
+        if (!tObj.image && isValidTrackCoverUrl(rec.image)) tObj.image = rec.image;
+      });
+
+      const artists = [...artistMap.values()]
+        .sort((a, b) => b.plays - a.plays || b.ms - a.ms)
+        .map((a) => ({
+          ...a,
+          subtitle: `${formatNumber(a.plays)}× diputar • ${formatNumber(Math.round(a.ms / 60000))} mnt`,
+        }));
+
+      const tracks = [...trackMap.values()]
+        .sort((a, b) => b.plays - a.plays)
+        .map((t) => ({
+          ...t,
+          subtitle: `${t.artist} • ${formatNumber(t.plays)}× diputar`,
+        }));
+
+      return { artists, tracks, totalMs, validPlays, uniqueArtists: artistMap.size, uniqueTracks: trackMap.size };
+    }
+
+    function recomputeFromFullHistory(records, profileLabel = 'Spotify Listener', mode = 'json', preservePeriod = false) {
+      if (!Array.isArray(records) || records.length === 0) return;
+
+      const fullAgg = aggregateRecordsSlice(records);
+      if (fullAgg.validPlays === 0) return;
+
+      const now = Date.now();
+      const cutoff6Mo = now - 180 * 86400000;
+      const cutoff4Wk = now - 28 * 86400000;
+      const medRecs = [];
+      const shortRecs = [];
+
+      const sortedRecent = records
+        .map((rec) => {
+          const trackName = String(rec.name || rec.master_metadata_track_name || rec.trackName || '').trim();
+          const artistName = String(rec.artist || rec.master_metadata_album_artist_name || rec.artistName || '').trim();
+          const tsVal = parseFlexibleTimestamp(rec.playedAt ?? rec.ts ?? rec.endTime) || now;
+          if (tsVal >= cutoff6Mo) medRecs.push(rec);
+          if (tsVal >= cutoff4Wk) shortRecs.push(rec);
+          return {
+            name: trackName,
+            artist: artistName,
+            album: rec.album || rec.master_metadata_album_album_name || '',
+            playedAt: tsVal,
+            durationSec: rec.durationSec || Math.max(60, Math.round((Number(rec.msPlayed ?? rec.ms_played) || 210000) / 1000)),
+            spotifyUrl: normalizeSpotifyEntityUrl(rec.spotifyUrl || rec.spotify_track_uri || '', 'track'),
+            image: isValidTrackCoverUrl(rec.image) ? rec.image : '',
+            source: rec.source || 'Spotify History',
+          };
+        })
+        .filter((x) => x.name && x.artist)
+        .sort((a, b) => b.playedAt - a.playedAt);
+
+      const medAgg = medRecs.length > 0 ? aggregateRecordsSlice(medRecs) : null;
+      const shortAgg = shortRecs.length > 0 ? aggregateRecordsSlice(shortRecs) : null;
+
+      appState.connectionMode = mode;
+      appState.profileName = profileLabel;
+      appState.artists = fullAgg.artists;
+      appState.tracks = fullAgg.tracks;
+      appState.recent = sortedRecent.slice(0, 50);
+      appState.allHistory = sortedRecent;
+      if (!preservePeriod) appState.activePeriod = 'all';
+      appState.periodBuckets = {
+        medium_term: medAgg && medAgg.artists.length ? { artists: medAgg.artists, tracks: medAgg.tracks } : { artists: fullAgg.artists, tracks: fullAgg.tracks },
+        short_term: shortAgg && shortAgg.artists.length ? { artists: shortAgg.artists, tracks: shortAgg.tracks } : { artists: fullAgg.artists, tracks: fullAgg.tracks },
+      };
+      appState.stats = {
+        totalPlays: fullAgg.validPlays,
+        totalMinutes: Math.round(fullAgg.totalMs / 60000),
+        uniqueArtists: fullAgg.uniqueArtists,
+        uniqueTracks: fullAgg.uniqueTracks,
+      };
+      updatePeriodDropdownUI(appState.activePeriod);
+      saveAppStateToStorage();
+      renderHeroAndBanner();
+      renderArtistsGrid();
+      if (appState.historyExpanded) renderHistoryTable();
+      hydrateOEmbedImages(false);
+    }
+
+    async function handleListenBrainzSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('listenBrainzUsernameInput');
+      const username = (input ? input.value : '').trim();
+      if (!username) {
+        showToast('Masukkan username ListenBrainz terlebih dahulu.', 'error');
+        return;
+      }
+      await fetchListenBrainzLiveData(username);
+    }
+
+    async function fetchListenBrainzLiveData(username) {
+      showToast(`Menarik data ListenBrainz @${username}...`, 'info');
+      try {
+        const res = await fetchWithShortTimeout(`https://api.listenbrainz.org/1/user/${encodeURIComponent(username)}/listens?count=100`, 8000);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const listens = data?.payload?.listens || [];
+        if (listens.length === 0) {
+          showToast(`Belum ada riwayat dengar publik pada @${username}.`, 'error');
+          return;
+        }
+        const recs = listens.map((l) => {
+          const meta = l.track_metadata || {};
+          return {
+            name: meta.track_name || '',
+            artist: meta.artist_name || '',
+            album: meta.release_name || '',
+            playedAt: Number(l.listened_at) * 1000,
+            durationSec: 205,
+            source: 'ListenBrainz',
+          };
+        }).filter((r) => r.name && r.artist);
+        recomputeFromFullHistory(recs, `@${username}`, 'listenbrainz', false);
+        closeConnectModal();
+        showToast(`Berhasil menarik ${recs.length} lagu dari ListenBrainz @${username}!`, 'success');
+      } catch {
+        showToast('Gagal mengambil data ListenBrainz. Periksa username Anda.', 'error');
+      }
+    }
+
+    // Spotify OAuth 2.0 PKCE helpers
+    function generateRandomString(length) {
+      const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      const values = crypto.getRandomValues(new Uint8Array(length));
+      return Array.from(values, (x) => possible[x % possible.length]).join('');
+    }
+
+    async function sha256(plain) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(plain);
+      return window.crypto.subtle.digest('SHA-256', data);
+    }
+
+    function base64UrlEncode(input) {
+      return btoa(String.fromCharCode(...new Uint8Array(input)))
+        .replace(/=/g, '')
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_');
+    }
+
+    async function startSpotifyOAuthLogin() {
+      const cid = (document.getElementById('spotifyClientIdInput')?.value || '').trim();
+      if (!cid || cid.length < 20) {
+        showToast('Tempel Spotify Client ID yang valid (32 karakter).', 'error');
+        return;
+      }
+      if (!window.crypto || !window.crypto.subtle) {
+        showToast('Browser memerlukan HTTPS/localhost untuk login OAuth PKCE.', 'error');
+        return;
+      }
+      const verifier = generateRandomString(64);
+      try {
+        const hashed = await sha256(verifier);
+        const challenge = base64UrlEncode(hashed);
+        const redirectUri = window.location.origin + window.location.pathname;
+        safeSetStorage('wrapped2027_spotify_client_id', cid);
+        safeSetStorage('wrapped2027_pkce_verifier', verifier);
+
+        const scope = 'user-top-read user-read-recently-played user-read-currently-playing';
+        const authUrl = new URL('https://accounts.spotify.com/authorize');
+        authUrl.searchParams.set('response_type', 'code');
+        authUrl.searchParams.set('client_id', cid);
+        authUrl.searchParams.set('scope', scope);
+        authUrl.searchParams.set('code_challenge_method', 'S256');
+        authUrl.searchParams.set('code_challenge', challenge);
+        authUrl.searchParams.set('redirect_uri', redirectUri);
+        window.location.href = authUrl.toString();
+      } catch (err) {
+        showToast('Gagal membuat PKCE challenge. Coba lagi.', 'error');
+      }
+    }
+
+    async function handleSpotifyOAuthCallbackIfPresent() {
+      const params = new URLSearchParams(window.location.search);
+      const oauthError = params.get('error');
+      if (oauthError) {
+        window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+        showToast(`Login Spotify dibatalkan (${oauthError}).`, 'error');
+        return;
+      }
+      const code = params.get('code');
+      if (!code) return;
+      const cid = safeGetStorage('wrapped2027_spotify_client_id');
+      const verifier = safeGetStorage('wrapped2027_pkce_verifier');
+      if (!cid || !verifier) return;
+
+      const redirectUri = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, redirectUri);
+
+      try {
+        const body = new URLSearchParams({
+          client_id: cid,
+          grant_type: 'authorization_code',
+          code,
+          redirect_uri: redirectUri,
+          code_verifier: verifier,
+        });
+        const tokRes = await fetchWithShortTimeout('https://accounts.spotify.com/api/token', 9000, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!tokRes.ok) throw new Error('Token exchange failed');
+        const tokJson = await tokRes.json();
+        const accessToken = tokJson.access_token;
+        if (!accessToken) throw new Error('No token');
+
+        const authHeaders = { Authorization: `Bearer ${accessToken}` };
+        const [meRes, topArtLongRes, topArtMedRes, topArtShortRes, topTrkLongRes, topTrkMedRes, topTrkShortRes, recentRes] = await Promise.all([
+          fetch('https://api.spotify.com/v1/me', { headers: authHeaders }),
+          fetch('https://api.spotify.com/v1/me/top/artists?time_range=long_term&limit=20', { headers: authHeaders }),
+          fetch('https://api.spotify.com/v1/me/top/artists?time_range=medium_term&limit=20', { headers: authHeaders }),
+          fetch('https://api.spotify.com/v1/me/top/artists?time_range=short_term&limit=20', { headers: authHeaders }),
+          fetch('https://api.spotify.com/v1/me/top/tracks?time_range=long_term&limit=25', { headers: authHeaders }),
+          fetch('https://api.spotify.com/v1/me/top/tracks?time_range=medium_term&limit=25', { headers: authHeaders }),
+          fetch('https://api.spotify.com/v1/me/top/tracks?time_range=short_term&limit=25', { headers: authHeaders }),
+          fetch('https://api.spotify.com/v1/me/player/recently-played?limit=50', { headers: authHeaders }),
+        ]);
+
+        const me = meRes.ok ? await meRes.json() : {};
+        const mapArtists = (items, suffix) => (items || []).map((a) => ({
+          name: a.name,
+          plays: Math.max(1, Number(a.popularity) || 50),
+          subtitle: `${(a.genres && a.genres[0]) ? a.genres[0] : 'Spotify Artist'} • ${suffix}`,
+          spotifyUrl: a.external_urls?.spotify || '',
+          image: a.images?.[0]?.url || '',
+        }));
+        const mapTracks = (items, suffix) => (items || []).map((t) => ({
+          name: t.name,
+          artist: (t.artists || []).map((x) => x.name).join(', '),
+          album: t.album?.name || '',
+          plays: Math.max(1, Number(t.popularity) || 50),
+          durationSec: Math.round((t.duration_ms || 200000) / 1000),
+          playedAt: Date.now(),
+          spotifyUrl: t.external_urls?.spotify || '',
+          image: t.album?.images?.[0]?.url || '',
+          subtitle: `${(t.artists || []).map((x) => x.name).join(', ')} • ${suffix}`,
+          source: 'Spotify OAuth',
+        }));
+
+        const artLong = topArtLongRes.ok ? (await topArtLongRes.json()).items : [];
+        const artMed = topArtMedRes.ok ? (await topArtMedRes.json()).items : [];
+        const artShort = topArtShortRes.ok ? (await topArtShortRes.json()).items : [];
+        const trkLong = topTrkLongRes.ok ? (await topTrkLongRes.json()).items : [];
+        const trkMed = topTrkMedRes.ok ? (await topTrkMedRes.json()).items : [];
+        const trkShort = topTrkShortRes.ok ? (await topTrkShortRes.json()).items : [];
+        const recItems = recentRes.ok ? (await recentRes.json()).items : [];
+
+        const recentList = (recItems || []).map((r) => ({
+          name: r.track?.name || '',
+          artist: (r.track?.artists || []).map((x) => x.name).join(', '),
+          album: r.track?.album?.name || '',
+          durationSec: Math.round((r.track?.duration_ms || 200000) / 1000),
+          playedAt: parseFlexibleTimestamp(r.played_at) || Date.now(),
+          spotifyUrl: r.track?.external_urls?.spotify || '',
+          image: r.track?.album?.images?.[0]?.url || '',
+          subtitle: `${(r.track?.artists || []).map((x) => x.name).join(', ')} • ${formatRelativeTime(parseFlexibleTimestamp(r.played_at))}`,
+          source: 'Spotify OAuth',
+        })).filter((x) => x.name);
+
+        appState.connectionMode = 'oauth';
+        appState.profileName = me.display_name || me.id || 'Spotify User';
+        appState.artists = mapArtists(artLong, 'Jangka Panjang');
+        appState.tracks = mapTracks(trkLong, 'Jangka Panjang');
+        appState.recent = recentList;
+        appState.allHistory = recentList;
+        appState.periodBuckets = {
+          medium_term: { artists: mapArtists(artMed, '6 Bulan'), tracks: mapTracks(trkMed, '6 Bulan') },
+          short_term: { artists: mapArtists(artShort, '4 Minggu'), tracks: mapTracks(trkShort, '4 Minggu') },
+        };
+        appState.stats = {
+          totalPlays: recentList.length,
+          totalMinutes: Math.round(recentList.reduce((acc, r) => acc + (r.durationSec || 200), 0) / 60),
+          uniqueArtists: new Set(appState.artists.map((a) => a.name)).size,
+          uniqueTracks: new Set(appState.tracks.map((t) => t.name)).size,
+        };
+
+        saveAppStateToStorage();
+        renderHeroAndBanner();
+        renderArtistsGrid();
+        showToast(`Berhasil login Spotify sebagai ${appState.profileName}!`, 'success');
+      } catch {
+        showToast('Login OAuth gagal diproses. Periksa Client ID & Redirect URI.', 'error');
+      }
+    }
+
+    function resetToDemoMode() {
+      safeRemoveStorage(STORAGE_STATE_KEY);
+      const d = createDemoDataset();
+      appState.connectionMode = 'demo';
+      appState.profileName = 'Demo Listener';
+      appState.lastDesktopHistorySig = '';
+      appState.artists = d.artists;
+      appState.tracks = d.tracks;
+      appState.recent = d.recent;
+      appState.allHistory = d.allHistory;
+      appState.activePeriod = 'all';
+      appState.periodBuckets = d.periodBuckets;
+      appState.stats = d.stats;
+      updatePeriodDropdownUI('all');
+      renderHeroAndBanner();
+      renderArtistsGrid();
+      if (appState.historyExpanded) renderHistoryTable();
+      hydrateOEmbedImages(false);
+      closeConnectModal();
+      showToast('Kembali ke Mode Demo.', 'info');
+    }
+
+    // ==================== 8. SPOTIFY DESKTOP BRIDGE & CLOUD SYNC ====================
+    function setBridgeBadge(online, text) {
+      const dot = document.getElementById('bridgeStatusDot');
+      const txt = document.getElementById('bridgeStatusText');
+      appState.desktopBridgeOnline = online;
+      if (dot) dot.className = `relative w-2 h-2 rounded-full ${online ? 'bg-limeNeon live-pulse' : 'bg-amber-400'}`;
+      if (txt) txt.textContent = text;
+    }
+
+    function applyDesktopBridgePayload(data) {
+      if (!data || typeof data !== 'object') return;
+      setBridgeBadge(true, 'Spotify Desktop Live Terhubung');
+      appState.connectionMode = 'desktop';
+      if (data.profileName) appState.profileName = data.profileName;
+
+      // Hanya hitung ulang riwayat penuh jika daftar history benar-benar berubah (anti flicker tiap 3.5 detik)
+      if (Array.isArray(data.history) && data.history.length > 0) {
+        const newest = data.history[0] || {};
+        const sig = `${data.history.length}::${newest.name || newest.master_metadata_track_name || ''}::${newest.playedAt || newest.ts || ''}`;
+        if (sig !== appState.lastDesktopHistorySig) {
+          appState.lastDesktopHistorySig = sig;
+          recomputeFromFullHistory(data.history, data.profileName || 'Spotify Desktop', 'desktop', true);
+        }
+      }
+
+      if (data.title && data.artist) {
+        const liveItem = {
+          name: data.title,
+          artist: data.artist,
+          album: data.album || 'Spotify Desktop',
+          playedAt: Date.now(),
+          durationSec: Number(data.durationSec) || 210,
+          spotifyUrl: normalizeSpotifyEntityUrl(data.spotifyUrl || '', 'track'),
+          image: isValidTrackCoverUrl(data.coverUrl) ? data.coverUrl : '',
+          source: 'Spotify Desktop Live',
+        };
+
+        const first = appState.recent[0];
+        const isSame = first &&
+          cleanExactArtistName(first.name) === cleanExactArtistName(liveItem.name) &&
+          cleanExactArtistName(first.artist) === cleanExactArtistName(liveItem.artist);
+
+        if (!isSame) {
+          appState.recent.unshift(liveItem);
+          appState.allHistory.unshift(liveItem);
+          appState.stats.totalPlays = (Number(appState.stats.totalPlays) || 0) + 1;
+          saveAppStateToStorage();
+          if (!liveItem.image) {
+            resolveSpotifyArtwork(liveItem, 'track').then((res) => { if (res) refreshAllArtworkSurfaces(); });
+          }
+          renderHeroAndBanner();
+          if (appState.activeGridTab === 'recent') renderArtistsGrid();
+          if (appState.activePage === 'lyrics') selectLyricsTrack(0, true);
+        } else if (liveItem.image && !first.image) {
+          first.image = liveItem.image;
+          refreshAllArtworkSurfaces();
+        }
+
+        if (appState.activePage === 'lyrics' && typeof data.positionSec === 'number' && appState.lyrics.selectedIndex === 0) {
+          if (Math.abs(appState.lyrics.currentTime - data.positionSec) > 1.8) {
+            appState.lyrics.currentTime = data.positionSec;
+            appState.lyrics.activeLineIdx = -1;
+            updateLyricsActiveFrame();
+          }
+        }
+      }
+    }
+
+    async function pollDesktopBridgeOnce(silent = false) {
+      try {
+        const res = await fetchWithShortTimeout('http://127.0.0.1:8765/now-playing', 1800);
+        if (!res.ok) throw new Error('offline');
+        const data = await res.json();
+        applyDesktopBridgePayload(data);
+        return true;
+      } catch {
+        if (!silent) {
+          setBridgeBadge(false, 'Menunggu Jembatan Desktop (.bat / .py)');
+          showToast('Jembatan lokal belum berjalan. Unduh & klik 2× file Pasang Jembatan (.bat).', 'info');
+        }
+        return false;
+      }
+    }
+
+    async function connectDesktopBridgeNow() {
+      const ok = await pollDesktopBridgeOnce(false);
+      if (ok) {
+        showToast('Terhubung ke Spotify Desktop Live Bridge!', 'success');
+      }
+      if (appState.desktopPollTimer) clearInterval(appState.desktopPollTimer);
+      appState.desktopPollTimer = setInterval(() => pollDesktopBridgeOnce(true), 3500);
+    }
+
+    function copySyncCode() {
+      copyTextToClipboard(appState.syncCode, `Kode Sync ${appState.syncCode} disalin!`);
+    }
+
+    async function pullCloudSyncNow(codeOverride = '', silent = false) {
+      const targetCode = String(codeOverride || appState.remoteWatchCode || appState.syncCode || '').trim().toUpperCase();
+      if (!targetCode) return;
+      try {
+        const data = await fetchJsonWithCorsFallback(`${CLOUD_BASE_URL}/${encodeURIComponent(targetCode)}`, 5500);
+        if (data && typeof data === 'object' && (data.title || (Array.isArray(data.history) && data.history.length))) {
+          applyDesktopBridgePayload(data);
+          appState.connectionMode = 'cloud';
+          appState.remoteWatchCode = targetCode;
+          renderHeroAndBanner();
+          if (!silent) showToast(`Sinkron Cloud (${targetCode}) berhasil diperbarui!`, 'success');
+          return;
+        }
+        if (!silent) showToast(`Belum ada siaran aktif di kode ${targetCode}.`, 'info');
+      } catch {
+        if (!silent) showToast('Gagal menghubungi Cloud Sync.', 'error');
+      }
+    }
+
+    function followRemoteSyncCode() {
+      const inp = document.getElementById('remoteSyncCodeInput');
+      const code = (inp ? inp.value : '').trim().toUpperCase();
+      if (!/^W27-[A-Z0-9]{4,8}$/i.test(code)) {
+        showToast('Masukkan Kode Sync yang valid (contoh: W27-3675CD).', 'error');
+        return;
+      }
+      appState.remoteWatchCode = code;
+      pullCloudSyncNow(code, false);
+      if (appState.cloudPollTimer) clearInterval(appState.cloudPollTimer);
+      appState.cloudPollTimer = setInterval(() => pullCloudSyncNow(code, true), 6000);
+    }
+
+    // ==================== 9. GENERATOR SKRIP JEMBATAN DESKTOP (.PY & .BAT) ====================
+    function buildDesktopBridgePythonScript() {
+      const syncCode = appState.syncCode;
+      const lines = [
+        '# -*- coding: utf-8 -*-',
+        '# Spotify Wrapped 2027 - Desktop Bridge (Khusus Spotify.exe + Auto Arsip JSON/ZIP + Cloud Sync)',
+        'import os, sys, json, time, glob, zipfile, re, threading, urllib.request, urllib.parse',
+        'from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler',
+        '',
+        `SYNC_CODE = "${syncCode}"`,
+        'CLOUD_URL = f"https://kvdb.io/A9r8Wrapped2027Sync/{urllib.parse.quote(SYNC_CODE)}"',
+        'PORT = 8765',
+        'HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "history_full.jsonl")',
+        'STATE = {"title": "", "artist": "", "album": "", "coverUrl": "", "spotifyUrl": "", "positionSec": 0, "durationSec": 210, "history": [], "profileName": "Spotify Desktop"}',
+        '',
+        'def push_cloud_sync():',
+        '    try:',
+        '        payload = dict(STATE)',
+        '        payload["history"] = STATE["history"][:120]',
+        '        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")',
+        '        req = urllib.request.Request(CLOUD_URL, data=body, method="POST", headers={"Content-Type": "application/json", "User-Agent": "Wrapped2027Bridge/1.0"})',
+        '        urllib.request.urlopen(req, timeout=5).close()',
+        '    except Exception:',
+        '        pass',
+        '',
+        'def load_archived_spotify_history():',
+        '    records = []',
+        '    if os.path.exists(HISTORY_FILE):',
+        '        try:',
+        '            with open(HISTORY_FILE, "r", encoding="utf-8") as f:',
+        '                for line in f:',
+        '                    line = line.strip()',
+        '                    if line:',
+        '                        records.append(json.loads(line))',
+        '        except Exception:',
+        '            pass',
+        '    home = os.path.expanduser("~")',
+        '    search_dirs = [os.path.join(home, "Downloads"), os.path.join(home, "Documents"), os.path.join(home, "Desktop")]',
+        '    for d in search_dirs:',
+        '        if not os.path.isdir(d):',
+        '            continue',
+        '        for pat in ["Streaming_History_Audio*.json", "endsong*.json", "StreamingHistory*.json"]:',
+        '            for fp in glob.glob(os.path.join(d, "**", pat), recursive=True)[:16]:',
+        '                try:',
+        '                    with open(fp, "r", encoding="utf-8") as f:',
+        '                        arr = json.load(f)',
+        '                        if isinstance(arr, list):',
+        '                            records.extend(arr)',
+        '                except Exception:',
+        '                    pass',
+        '        for zp in glob.glob(os.path.join(d, "*spotify*.zip"))[:4]:',
+        '            try:',
+        '                with zipfile.ZipFile(zp, "r") as zf:',
+        '                    for name in zf.namelist():',
+        '                        if name.lower().endswith(".json") and ("streaming" in name.lower() or "endsong" in name.lower()):',
+        '                            arr = json.loads(zf.read(name).decode("utf-8"))',
+        '                            if isinstance(arr, list):',
+        '                                records.extend(arr)',
+        '            except Exception:',
+        '                pass',
+        '    STATE["history"] = records[-2500:]',
+        '',
+        'def append_play(title, artist):',
+        '    rec = {"name": title, "artist": artist, "playedAt": int(time.time() * 1000), "source": "Spotify Desktop Live"}',
+        '    STATE["history"].insert(0, rec)',
+        '    try:',
+        '        with open(HISTORY_FILE, "a", encoding="utf-8") as f:',
+        '            f.write(json.dumps(rec, ensure_ascii=False) + "\\n")',
+        '    except Exception:',
+        '        pass',
+        '    threading.Thread(target=push_cloud_sync, daemon=True).start()',
+        '',
+        'def get_process_exe_name(pid):',
+        '    try:',
+        '        import ctypes',
+        '        from ctypes import wintypes',
+        '        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000',
+        '        hproc = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)',
+        '        if not hproc:',
+        '            return ""',
+        '        try:',
+        '            size = wintypes.DWORD(260)',
+        '            buf = ctypes.create_unicode_buffer(260)',
+        '            if ctypes.windll.kernel32.QueryFullProcessImageNameW(hproc, 0, buf, ctypes.byref(size)):',
+        '                return os.path.basename(buf.value).lower()',
+        '        finally:',
+        '            ctypes.windll.kernel32.CloseHandle(hproc)',
+        '    except Exception:',
+        '        pass',
+        '    return ""',
+        '',
+        'def read_spotify_window_windows():',
+        '    try:',
+        '        import ctypes',
+        '        from ctypes import wintypes',
+        '        user32 = ctypes.windll.user32',
+        '        result = []',
+        '        def cb(hwnd, lparam):',
+        '            if user32.IsWindowVisible(hwnd):',
+        '                pid = wintypes.DWORD()',
+        '                user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))',
+        '                if get_process_exe_name(pid.value) == "spotify.exe":',
+        '                    ln = user32.GetWindowTextLengthW(hwnd)',
+        '                    if ln > 0:',
+        '                        buf = ctypes.create_unicode_buffer(ln + 1)',
+        '                        user32.GetWindowTextW(hwnd, buf, ln + 1)',
+        '                        txt = buf.value.strip()',
+        '                        if " - " in txt:',
+        '                            result.append(txt)',
+        '            return True',
+        '        PROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)',
+        '        user32.EnumWindows(PROC(cb), 0)',
+        '        if result:',
+        '            parts = result[0].split(" - ", 1)',
+        '            return parts[0].strip(), parts[1].strip()',
+        '    except Exception:',
+        '        pass',
+        '    return "", ""',
+        '',
+        'def watcher_loop():',
+        '    last_key = ""',
+        '    while True:',
+        '        artist, title = read_spotify_window_windows()',
+        '        if artist and title:',
+        '            k = f"{artist}||{title}"',
+        '            STATE["artist"] = artist',
+        '            STATE["title"] = title',
+        '            if k != last_key:',
+        '                last_key = k',
+        '                append_play(title, artist)',
+        '                print(f"[LIVE] {artist} - {title}")',
+        '        time.sleep(2.5)',
+        '',
+        'class BridgeHandler(BaseHTTPRequestHandler):',
+        '    def _send_cors(self):',
+        '        self.send_header("Access-Control-Allow-Origin", "*")',
+        '        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")',
+        '        self.send_header("Access-Control-Allow-Headers", "Content-Type")',
+        '    def do_OPTIONS(self):',
+        '        self.send_response(204)',
+        '        self._send_cors()',
+        '        self.end_headers()',
+        '    def do_GET(self):',
+        '        self.send_response(200)',
+        '        self.send_header("Content-Type", "application/json; charset=utf-8")',
+        '        self._send_cors()',
+        '        self.end_headers()',
+        '        self.wfile.write(json.dumps(STATE, ensure_ascii=False).encode("utf-8"))',
+        '    def log_message(self, fmt, *args):',
+        '        return',
+        '',
+        'if __name__ == "__main__":',
+        '    load_archived_spotify_history()',
+        '    threading.Thread(target=push_cloud_sync, daemon=True).start()',
+        '    print(f"Spotify Wrapped 2027 Bridge aktif di http://127.0.0.1:{PORT}/now-playing (Sync: {SYNC_CODE})")',
+        '    threading.Thread(target=watcher_loop, daemon=True).start()',
+        '    ThreadingHTTPServer(("127.0.0.1", PORT), BridgeHandler).serve_forever()',
+      ];
+      return lines.join('\n');
+    }
+
+    function downloadBridgePythonScript() {
+      const py = buildDesktopBridgePythonScript();
+      const blob = new Blob([py], { type: 'text/x-python;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'wrapped2027_bridge.py';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('File wrapped2027_bridge.py berhasil diunduh.', 'success');
+    }
+
+    function downloadWindowsBridgeBat() {
+      const bat = [
+        '@echo off',
+        'title Spotify Wrapped 2027 - Desktop Bridge',
+        'echo ===================================================',
+        'echo   SPOTIFY WRAPPED 2027 - DESKTOP BRIDGE LAUNCHER',
+        'echo ===================================================',
+        'if not exist "%~dp0wrapped2027_bridge.py" (',
+        '  echo [!] Letakkan file wrapped2027_bridge.py di folder yang sama dengan file .bat ini.',
+        '  pause',
+        '  exit /b',
+        ')',
+        'where py >nul 2>nul && (py "%~dp0wrapped2027_bridge.py" & goto :eof)',
+        'where python >nul 2>nul && (python "%~dp0wrapped2027_bridge.py" & goto :eof)',
+        'where python3 >nul 2>nul && (python3 "%~dp0wrapped2027_bridge.py" & goto :eof)',
+        'echo [!] Python belum terpasang. Instal Python 3 dari python.org lalu jalankan ulang file ini.',
+        'pause',
+      ].join('\r\n');
+      const blob = new Blob([bat], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Pasang_Wrapped2027_Bridge.bat';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      // Jeda 450ms agar browser tidak memblokir unduhan ganda
+      setTimeout(() => {
+        downloadBridgePythonScript();
+        showToast('File .bat & .py berhasil diunduh. Klik dua kali file .bat di folder Downloads.', 'success');
+      }, 450);
+    }
+
+    // ==================== 10. TOUCH SWIPE, KEYBOARD & SMART TV REMOTE ====================
+    function setupTouchAndKeyboardControls() {
+      // Tutup dropdown periode jika klik di luar
+      document.addEventListener('click', (ev) => {
+        const wrapper = document.getElementById('periodDropdownWrapper');
+        if (wrapper && !wrapper.contains(ev.target)) {
+          closePeriodDropdown();
+        }
+      });
+
+      // Touch swipe pada Hero untuk ganti tab kartu di HP
+      const swipeZone = document.getElementById('heroSwipeZone');
+      if (swipeZone) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        swipeZone.addEventListener('touchstart', (ev) => {
+          const t = ev.changedTouches[0];
+          if (!t) return;
+          touchStartX = t.clientX;
+          touchStartY = t.clientY;
+        }, { passive: true });
+        swipeZone.addEventListener('touchend', (ev) => {
+          const t = ev.changedTouches[0];
+          if (!t) return;
+          const dx = t.clientX - touchStartX;
+          const dy = t.clientY - touchStartY;
+          if (Math.abs(dx) > 65 && Math.abs(dy) < 48) {
+            const order = ['artists', 'tracks', 'recent'];
+            const idx = order.indexOf(appState.activeGridTab);
+            const nextIdx = dx < 0
+              ? (idx + 1) % order.length
+              : (idx - 1 + order.length) % order.length;
+            switchGridTab(order[nextIdx]);
+          }
+        }, { passive: true });
+      }
+
+      // Sinkronisasi Fullscreen API lintas browser
+      const onFsChange = () => {
+        const isNative = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!isNative && appState.lyrics.isFullscreen) {
+          syncFullscreenUiState(false);
+        }
+      };
+      document.addEventListener('fullscreenchange', onFsChange);
+      document.addEventListener('webkitfullscreenchange', onFsChange);
+
+      // Keyboard & Remote Smart TV
+      document.addEventListener('keydown', (ev) => {
+        const tag = (ev.target && ev.target.tagName ? ev.target.tagName : '').toUpperCase();
+        const isFormControl = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+        if (ev.key === 'Escape') {
+          closePeriodDropdown();
+          toggleMobileDrawer(false);
+          closeConnectModal();
+          if (appState.lyrics.isFullscreen) {
+            exitLyricsFullscreen();
+          }
+          return;
+        }
+
+        if (isFormControl) return;
+
+        if (appState.activePage === 'lyrics') {
+          if (ev.key === ' ' || ev.code === 'Space') {
+            ev.preventDefault();
+            toggleLyricsPlayback();
+          } else if (ev.key === 'ArrowRight') {
+            seekLyricsProgress(appState.lyrics.currentTime + 5);
+          } else if (ev.key === 'ArrowLeft') {
+            seekLyricsProgress(appState.lyrics.currentTime - 5);
+          } else if (ev.key === 'f' || ev.key === 'F') {
+            toggleLyricsFullscreen();
+          }
+        } else if (appState.activePage === 'home') {
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+            const order = ['artists', 'tracks', 'recent'];
+            const idx = order.indexOf(appState.activeGridTab);
+            if (ev.target && ev.target.closest && ev.target.closest('#artistsGrid')) return;
+            const nextIdx = ev.key === 'ArrowRight'
+              ? (idx + 1) % order.length
+              : (idx - 1 + order.length) % order.length;
+            switchGridTab(order[nextIdx]);
+          }
+        }
+      });
+
+      // Debounced resize untuk auto-fit judul kartu
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(fitCardTitles, 120);
+      });
+    }
+
+    // ==================== 11. BOOTSTRAP APPLICATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedSpotifyArtCache();
+      loadAppStateFromStorage();
+      updatePeriodDropdownUI(appState.activePeriod);
+      renderHeroAndBanner();
+      renderArtistsGrid();
+      updateCountdownClock();
+      setInterval(updateCountdownClock, 1000);
+      setupTouchAndKeyboardControls();
+      handleSpotifyOAuthCallbackIfPresent();
+      hydrateOEmbedImages(false);
+      // Sesuaikan ulang ukuran judul kartu begitu font Glonimove selesai dimuat
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitCardTitles).catch(() => {});
+      }
+      // Cek diam-diam apakah jembatan Desktop sudah berjalan
+      try { pollDesktopBridgeOnce(true); } catch {}
+    });
+  </script>
+</body>
+</html>
