@@ -3378,7 +3378,7 @@
         safeSetStorage('wrapped2027_spotify_client_id', cid);
         safeSetStorage('wrapped2027_pkce_verifier', verifier);
 
-        const scope = 'user-top-read user-read-recently-played user-read-currently-playing';
+        const scope = 'user-top-read user-read-recently-played user-read-currently-playing user-read-private user-read-email';
         const authUrl = new URL('https://accounts.spotify.com/authorize');
         authUrl.searchParams.set('response_type', 'code');
         authUrl.searchParams.set('client_id', cid);
@@ -3437,7 +3437,10 @@
           fetch('https://api.spotify.com/v1/me/top/tracks?time_range=medium_term&limit=25', { headers: authHeaders }),
           fetch('https://api.spotify.com/v1/me/top/tracks?time_range=short_term&limit=25', { headers: authHeaders }),
           fetch('https://api.spotify.com/v1/me/player/recently-played?limit=50', { headers: authHeaders }),
-        ]);
+        ]).catch(err => {
+          console.error("Spotify API fetch error:", err);
+          return [];
+        });
 
         const me = meRes.ok ? await meRes.json() : {};
         const mapArtists = (items, suffix) => (items || []).map((a) => ({
